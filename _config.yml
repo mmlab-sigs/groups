@@ -14,7 +14,8 @@ plugins:
 # Astro is built locally with npm run prepare:pages; Jekyll serves its output.
 exclude:
   - agentic-and-embodied-large-model-training-group/src
-  - agentic-and-embodied-large-model-training-group/public
+  # The slash prevents Jekyll 3 from also excluding publications by prefix.
+  - agentic-and-embodied-large-model-training-group/public/
   - agentic-and-embodied-large-model-training-group/node_modules
   - agentic-and-embodied-large-model-training-group/dist
   - agentic-and-embodied-large-model-training-group/scripts
