@@ -1,0 +1,67 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SelectedWork from '../components/SelectedWork.astro';
+import AboutUs from '../components/AboutUs.astro';
+import DirectionArt from '../components/DirectionArt.astro';
+import { site } from '../data/site';
+import { directions } from '../data/research';
+import { url } from '../lib/urls';
+---
+
+<SiteLayout>
+  <div class="home-stage">
+    <section class="home-hero page-gutter" aria-labelledby="group-title">
+      <p class="hero-affiliation">{site.affiliation}</p>
+      <h1 id="group-title">
+        <span>Agentic and Embodied</span>
+        <span>Large Model Training Group</span>
+      </h1>
+      <p class="hero-subtitle">
+        We build agents that reason, robots that learn, and systems that make
+        large-scale training possible.
+      </p>
+      <div class="hero-links">
+        <a href="#directions">
+          Explore our research <span aria-hidden="true">›</span>
+        </a>
+        <a href={url('publications/')}>
+          Publications <span aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+    <SelectedWork />
+  </div>
+  <AboutUs />
+  <section
+    class="directions"
+    id="directions"
+    aria-labelledby="directions-title"
+  >
+    <h2 id="directions-title" class="section-title page-gutter">
+      Research Directions
+    </h2>
+    {directions.map((direction) => (
+      <article
+        class:list={['direction-band', direction.id]}
+        id={direction.id}
+        aria-labelledby={`${direction.id}-heading`}
+      >
+        <DirectionArt direction={direction.id} />
+        <div class="band-copy">
+          <h3 id={`${direction.id}-heading`}>{direction.title}</h3>
+          <p>{direction.summary}</p>
+          <ul aria-label={`${direction.title} research topics`}>
+            {direction.topics.map((topic) => (
+              <li>{topic}</li>
+            ))}
+          </ul>
+          <a href={url(`publications/?topic=${direction.id}`)}>
+            Explore papers
+            <span class="sr-only"> in {direction.title}</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </div>
+      </article>
+    ))}
+  </section>
+</SiteLayout>

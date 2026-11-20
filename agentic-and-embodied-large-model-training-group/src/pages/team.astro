@@ -1,0 +1,103 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { team, site, contacts } from '../data/site';
+import MemberName from '../components/MemberName.astro';
+import { url } from '../lib/urls';
+
+const [advisorGroup, ...studentGroups] = team;
+---
+
+<SiteLayout title="Team" current="team/">
+  <div class="team-directory page-gutter">
+    <div class="team-intro">
+      <header class="page-intro">
+        <h1 class="display">Team</h1>
+        <p class="intro-copy">{site.name} Research Group</p>
+      </header>
+      <section
+        class="team-lead"
+        id={advisorGroup.id}
+        aria-labelledby="advisor-title"
+      >
+        <h2 id="advisor-title">{advisorGroup.label}</h2>
+        <MemberName person={advisorGroup.people[0]} />
+        <p>{site.affiliation}</p>
+        <img
+          class="team-advisor-photo"
+          src={url('media/team/zhi-wang.webp')}
+          alt=""
+          width="320"
+          height="320"
+        />
+      </section>
+    </div>
+    <div id="members">
+      {studentGroups.map((group) => (
+        <section
+          class="team-group"
+          id={group.id}
+          aria-labelledby={`${group.id}-title`}
+        >
+          <h2 id={`${group.id}-title`}>{group.label}</h2>
+          <ul class="team-names" role="list">
+            {group.people.map((person) => (
+              <li>
+                <MemberName person={person} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <section class="team-join" id="join" aria-labelledby="join-title">
+    <div class="page-gutter">
+      <h2 id="join-title" class="section-title">
+        Join us
+      </h2>
+      <p class="join-intro">
+        Interested in agents, embodied intelligence, or the systems that make
+        large-scale learning possible? We welcome prospective interns, master’s
+        students, and PhD students.
+      </p>
+      <div class="join-columns">
+        <section id="apply" aria-labelledby="apply-title">
+          <h3 id="apply-title">Apply to the group</h3>
+          <p>
+            If you are interested in a research internship, a master’s program
+            through the entrance examination or recommendation, or a PhD, visit
+            our laboratory’s admissions page.
+          </p>
+          <p>
+            Complete the application form and select our research group as your
+            first preference.
+          </p>
+          <a
+            class="admissions-button"
+            href={site.admissions}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Admissions and application
+          </a>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+          <h3 id="contact-title">Get in touch</h3>
+          <p>
+            For questions about admissions, research directions, or our group,
+            contact:
+          </p>
+          <ul class="contact-list">
+            {contacts.map((contact) => (
+              <li>
+                <span class="contact-area">{contact.area}</span>
+                <span class="contact-name">{contact.name}</span>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

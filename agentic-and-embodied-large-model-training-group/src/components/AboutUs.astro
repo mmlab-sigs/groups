@@ -1,0 +1,56 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/urls';
+---
+
+<section
+  class="about-intro page-gutter"
+  id="about"
+  aria-labelledby="about-title"
+>
+  <h2 id="about-title" class="section-title">
+    About us
+  </h2>
+  <div class="about-grid">
+    <div class="about-content">
+      <p class="about-copy">
+        We are a research group at <strong>MMLab@SIGS</strong>,{' '}
+        {site.affiliation}, advised by{' '}
+        <a href={site.advisor.url} target="_blank" rel="noopener noreferrer">
+          {site.advisor.name}
+        </a>
+        .
+      </p>
+      <p class="about-copy">
+        We study how large models reason, plan, and act beyond pretraining:
+        using tools, interacting with the physical world, and learning through
+        efficient training systems.
+      </p>
+      <p class="about-copy">
+        Our work spans <a href={url('#agents')}>AI agents</a> for tool use, GUI
+        interaction, and collaboration;{' '}
+        <a href={url('#embodied')}>embodied intelligence</a> connecting vision,
+        language, and action; and{' '}
+        <a href={url('#training')}>distributed large-model training</a> across
+        heterogeneous clusters and datacenters. We aim to build agents that
+        learn and adapt as tasks and environments change.
+      </p>
+      <a class="about-team-link" href={url('team/')}>
+        Meet the team <span aria-hidden="true">›</span>
+      </a>
+    </div>
+    <figure class="about-photo">
+      <img
+        src={url('media/about/sigs-information-building.jpg')}
+        width="799"
+        height="533"
+        alt="The Information Building at Tsinghua SIGS, with the Tsinghua name on its facade, blue sky, and green trees"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        <span>Tsinghua SIGS · Shenzhen</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

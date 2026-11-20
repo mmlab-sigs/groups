@@ -10,3 +10,19 @@ markdown: kramdown
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
+# Astro is built locally with npm run prepare:pages; Jekyll serves its output.
+exclude:
+  - agentic-and-embodied-large-model-training-group/src
+  - agentic-and-embodied-large-model-training-group/public
+  - agentic-and-embodied-large-model-training-group/node_modules
+  - agentic-and-embodied-large-model-training-group/dist
+  - agentic-and-embodied-large-model-training-group/scripts
+  - agentic-and-embodied-large-model-training-group/package.json
+  - agentic-and-embodied-large-model-training-group/package-lock.json
+  - agentic-and-embodied-large-model-training-group/astro.config.mjs
+  - agentic-and-embodied-large-model-training-group/tsconfig.json
+  - agentic-and-embodied-large-model-training-group/README.md
+  - agentic-and-embodied-large-model-training-group/HANDOFF.md
+  - agentic-and-embodied-large-model-training-group/DESIGN.md
+  - agentic-and-embodied-large-model-training-group/premium-audit.json
