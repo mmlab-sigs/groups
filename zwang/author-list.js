@@ -2164,5 +2164,30 @@ var authorList = {
 	Zhen : {
 		name : "Zhen Liu",
 		web : "#"
+	},
+
+	LeiBai : {
+		name : "Lei Bai",
+		web : "#"
+	},
+
+	Liuyang : {
+		name : "Liuyang Song",
+		web : "#"
+	},
+
+	Hongbo : {
+		name : "Hongbo Zhang",
+		web : "#"
+	},
+
+	Fansen : {
+		name : "Fansen Meng",
+		web : "#"
+	},
+
+	Yufeng : {
+		name : "Yufeng Yao",
+		web : "#"
 	}
 };

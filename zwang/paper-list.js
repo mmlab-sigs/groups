@@ -5,6 +5,28 @@
 var conferencePapers = new Array (	
 	
 	{
+		id : "aaai27-wm4vla",
+		name : "Real-Time VLAs with World Model Foresight",
+		authors : new Array(authorList.Kangye, authorList.LeiBai, authorList.Huanan, authorList.Ye, authorList.Hanyun, authorList.Liuyang, authorList.Chenglei, authorList.Hongbo, authorList.Yuan, authorList.Zhi),
+		conference : "The 41st Annual AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, February 16–23, 2027. (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Vision-Language-Action Models",
+		paperAbstract : "<p>The high inference latency of vision-language-action (VLA) policies remains a major obstacle to real-time robot control. Asynchronous action chunking overlaps VLA inference with robot execution, but each new chunk is still planned from a stale visual observation, causing observation–execution misalignment. We propose WM4VLA, a real-time VLA inference framework that mitigates this misalignment by forecasting the execution-time observation. WM4VLA follows an execution-aligned schedule that coordinates ongoing robot execution with sequential world-model forecasting and VLA inference. As the robot executes committed actions, the world model first forecasts the execution-time observation, and the VLA then plans the next chunk from that forecast. Because forecasting precedes VLA inference, every millisecond of world-model latency extends the required forecast horizon, tightly coupling forecasting accuracy and speed. WM4VLA addresses this coupling through two key designs: a horizon-conditioned world model that learns action-conditioned dynamics and directly forecasts the observation at the scheduled horizon without generating intermediate frames, and an end-to-end acceleration scheme that reduces latency from 4.2 s to 31 ms on a single consumer-grade NVIDIA RTX 4090 GPU. To evaluate WM4VLA, we conduct challenging experiments in simulation on Kinetix and Meta-World, and on a real-world dynamic conveyor-picking task. Our method achieves state-of-the-art performance without and with VLA retraining, respectively, demonstrating the feasibility of world-model foresight for high-fidelity real-time VLA execution.</p>",
+	},
+
+	{
+		id : "aaai27-rethinking-calibration",
+		name : "Rethinking Calibration for Vision–Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
+		authors : new Array(authorList.Hanyun, authorList.Fansen, authorList.Yuan, authorList.Yufeng, authorList.Kangye, authorList.Zhi),
+		conference : "The 41st Annual AAAI Conference on Artificial Intelligence (AAAI), Montréal, Canada, February 16–23, 2027. (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Vision-Language Models",
+		paperAbstract : "<p>Weight pruning provides an effective means of deploying vision–language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across representative pruning families and evaluation domains, we establish three key findings. First, task matching is an unreliable calibration-source heuristic: input-representation proximity to the evaluation data does not predict post-pruning decoder fidelity. Second, joint and factorized calibration are not interchangeable: their effectiveness is architecture-dependent, and a shared multimodal stream can favor visual-token fidelity at the expense of textual representations. Third, factorization exposes asymmetric source requirements across modules: the vision encoder remains broadly robust across natural-image sources, whereas the language model degrades with generic web text and benefits from text that preserves visually grounded linguistic structure. Overall, our study reframes calibration from a fixed procedural step into a critical optimization dimension for VLM pruning, revealing cross-modal heterogeneity as a key to unlocking the performance potential of model compression.</p>",
+	},
+
+	{
 		id : "neurips26-elegantvla",
 		name : "ElegantVLA: Learning When to Think for Efficient Vision-Language-Action Models",
 		authors : new Array(authorList.Ye, authorList.Huanan, authorList.Kangye, authorList.Yuan, authorList.JiajunFan, authorList.Yuansong, authorList.Shiyu, authorList.Chenglei, authorList.Shutao, authorList.Zhi),
