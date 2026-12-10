@@ -1,106 +1,445 @@
----
-layout: null
----
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MMLab@SIGS Groups</title>
-  <style>
-    :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --accent: #0b57d0;
-      --border: #e5e7eb;
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMLab@SIGS — Multimedia Laboratory at Tsinghua SIGS</title>
+  <meta name="description" content="MMLab@SIGS at Tsinghua Shenzhen International Graduate School: Autonomous Multimedia Intelligence, Embodied AI, Efficient Vision-Language-Action Systems, and Distributed Large-Model Training." />
+  <link rel="icon" type="image/png" href="./assets/portal/mmlab-favicon.png" />
 
-    * { box-sizing: border-box; }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    .wrap {
-      max-width: 900px;
-      margin: 48px auto;
-      padding: 0 20px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: 2rem;
-    }
-
-    p {
-      margin: 0 0 24px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    a.card {
-      display: block;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      text-decoration: none;
-      background: var(--card);
-      color: var(--text);
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    a.card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .name {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--accent);
-    }
-
-    .desc {
-      display: block;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/portal/portal.css" />
 </head>
 <body>
-  <main class="wrap">
-    <h1>MMLab@SIGS Groups</h1>
-    <p>Select a group site:</p>
+  <!-- Floating Pill Navigation -->
+  <header class="site-nav">
+    <div class="container nav-bar">
+      <div class="nav-left">
+        <a class="nav-pill brand-pill" href="#top" aria-label="MMLab@SIGS Home">
+          <span class="brand-stack">
+            <picture class="brand-layer brand-light">
+              <source srcset="./assets/portal/mmlab-sigs-logo-light.webp" type="image/webp" />
+              <img class="brand-logo" src="./assets/portal/mmlab-sigs-logo-light.png" alt="mmlab@SIGS" width="121" height="27" />
+            </picture>
+            <picture class="brand-layer brand-dark">
+              <source srcset="./assets/portal/mmlab-sigs-logo.webp" type="image/webp" />
+              <img class="brand-logo" src="./assets/portal/mmlab-sigs-logo.png" alt="" aria-hidden="true" width="121" height="27" />
+            </picture>
+          </span>
+        </a>
+        <a class="nav-pill nav-link-pill" href="#about" data-i18n="navAbout">About</a>
+        <a class="nav-pill nav-link-pill" href="#groups" data-i18n="navGroups">Groups</a>
+        <a class="nav-pill nav-link-pill" href="#news" data-i18n="navNews">News</a>
+        <a class="nav-pill nav-link-pill" href="#research" data-i18n="navResearch">Research</a>
+        <a class="nav-pill nav-link-pill" href="#people" data-i18n="navPeople">People</a>
+        <a class="nav-pill nav-link-pill" href="#join" data-i18n="navJoin">Join Us</a>
+      </div>
 
-    <section class="grid">
-      <a class="card" href="{{ site.baseurl }}/self-evolving-embodied-agents-group/">
-        <span class="name">Self-Evolving Embodied Agents Group</span>
-        <span class="desc">Self-evolving embodied intelligence, world models, and agent learning.</span>
-      </a>
+      <div class="nav-right">
+        <div class="lang-pill" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-      <a class="card" href="{{ site.baseurl }}/efficient-deep-learning-and-embodiment-group/">
-        <span class="name">Efficient Deep Learning and Embodiment Group</span>
-        <span class="desc">Efficient models, embodied AI systems, and scalable deployment.</span>
-      </a>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#groups" data-i18n="navGroups">Groups</a>
+    <a href="#news" data-i18n="navNews">News</a>
+    <a href="#research" data-i18n="navResearch">Research</a>
+    <a href="#people" data-i18n="navPeople">People</a>
+    <a href="#join" data-i18n="navJoin">Join Us</a>
+  </nav>
 
-      <a class="card" href="{{ site.baseurl }}/agentic-and-embodied-large-model-training-group/">
-        <span class="name">Agentic and Embodied Large Model Training Group</span>
-        <span class="desc">Agentic LMs and embodied training workflows.</span>
-      </a>
+  <main id="top">
+    <!-- Full-Bleed Exhibition Hero -->
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-grid-lines"></div>
+        <!-- Architectural folded prism light-planes derived from the mmlab@SIGS logo geometry -->
+        <svg viewBox="0 0 720 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="planeA" x1="60" y1="90" x2="440" y2="470" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D8B4FE" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#3B28E6" stop-opacity="0.06" />
+            </linearGradient>
+            <linearGradient id="planeB" x1="280" y1="40" x2="660" y2="480" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#0284C7" stop-opacity="0.08" />
+            </linearGradient>
+            <linearGradient id="ribbonM" x1="80" y1="360" x2="620" y2="210" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C084FC" stop-opacity="0.5" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.55" />
+            </linearGradient>
+          </defs>
+          <path class="hero-plane-a" d="M90 210 L320 75 Q352 57 380 82 L500 190 L240 430 Q208 458 174 432 L78 358 Q52 338 56 305 L66 250 Q70 222 90 210 Z" fill="url(#planeA)" />
+          <path class="hero-plane-b" d="M290 135 L525 22 Q558 6 582 35 L665 135 Q688 164 674 198 L560 470 Q544 508 504 502 L340 478 Q304 472 292 438 L248 205 Q242 158 290 135 Z" fill="url(#planeB)" />
+          <path class="hero-ribbon" d="M84 420 L238 228 Q264 196 300 218 L374 264 Q404 282 434 258 L552 162 Q588 132 622 164 L668 208" stroke="url(#ribbonM)" stroke-width="2" fill="none" />
+          <path class="hero-ribbon" d="M124 468 L278 276 Q304 244 340 266 L414 312 Q444 330 474 306 L592 210" stroke="rgba(255,255,255,0.22)" stroke-width="1" fill="none" />
+        </svg>
+      </div>
+
+      <div class="container hero-main">
+        <div class="hero-kicker" data-i18n="heroKicker">Tsinghua University · Shenzhen International Graduate School</div>
+        <h1 class="hero-display">
+          <span class="hero-line-1" data-i18n="heroLine1"></span><span data-i18n="heroLine2">mmlab</span><span class="sig-at" data-i18n="heroAt">@SIGS</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Autonomous Multimedia Intelligence, Embodied Foundation Models, Efficient Real-Time VLA Systems, and Distributed Large-Model Training.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-btn-solid" href="#groups">
+            <span data-i18n="heroBtnGroups">Research Groups</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="hero-btn-outline" href="#join">
+            <span data-i18n="heroBtnJoin">Join Us</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="container hero-footer-strip">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>230+</strong>
+            <span data-i18n="stat1Label">Publications</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3</strong>
+            <span data-i18n="stat2Label">Research Groups</span>
+          </div>
+          <div class="hero-stat">
+            <strong>40+</strong>
+            <span data-i18n="stat3Label">Ph.D. &amp; M.S. Students</span>
+          </div>
+          <div class="hero-stat">
+            <strong>49+</strong>
+            <span data-i18n="stat4Label">Graduates</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / About MMLab@SIGS (Full-Bleed Campus Vista -> Scroll-Driven Editorial Overlay) -->
+    <section class="about-stage" id="about">
+      <div class="about-sticky" aria-hidden="true">
+        <picture>
+          <source srcset="./assets/portal/sigs-campus-wide.webp" type="image/webp" />
+          <img class="about-bg-img" src="./assets/portal/sigs-campus-wide.jpg" alt="Information Building and campus lake at Tsinghua Shenzhen International Graduate School" width="3549" height="2758" decoding="async" fetchpriority="high" />
+        </picture>
+        <div class="about-scrim"></div>
+      </div>
+
+      <div class="about-overlay-track">
+        <div class="container">
+          <div class="about-overlay-content">
+            <div class="eyebrow" data-i18n="aboutEyebrow">About / MMLab@SIGS</div>
+            <h2 class="section-title" data-i18n="aboutTitle">From Digital Perception to Physical Embodied Intelligence</h2>
+
+            <div class="about-body">
+              <p data-i18n-html="aboutP1"></p>
+              <p data-i18n-html="aboutP2"></p>
+
+              <div class="about-pillars">
+                <div class="about-pillar" data-i18n="ap1">Autonomous Multimedia Intelligence</div>
+                <div class="about-pillar" data-i18n="ap2">Embodied AI &amp; World Models</div>
+                <div class="about-pillar" data-i18n="ap3">Efficient VLA &amp; Model Compression</div>
+                <div class="about-pillar" data-i18n="ap4">Distributed Large-Model Training</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Three Research Groups (Sculptural Light Architectural Columns) -->
+    <section class="groups-section" id="groups">
+      <div class="groups-band-header">
+        <div class="container reveal">
+          <div class="eyebrow" data-i18n="groupsEyebrow">Research Collectives</div>
+          <h2 class="section-title" data-i18n="groupsTitle">Three Focused Research Groups</h2>
+          <p class="section-sub" data-i18n="groupsSub">
+            Enter each group's dedicated site for project pages, open-source code, demos, and team updates.
+          </p>
+        </div>
+      </div>
+
+      <div class="light-columns reveal" id="groups-triptych"></div>
+    </section>
+
+    <!-- 03 / Highlights & News (MMLab@NTU Signature Split) -->
+    <section class="section section-alt" id="news">
+      <div class="container news-layout reveal">
+        <div class="spotlight-pair" id="spotlight-pair"></div>
+
+        <div class="news-col">
+          <div class="eyebrow" data-i18n="newsEyebrow">MMLab@SIGS</div>
+          <h2 class="section-title" data-i18n="newsTitle">News &amp; Milestones</h2>
+          <ul class="news-list" id="news-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Benchmark Release: Mind2Act World -->
+    <section class="section flagship-section" id="flagship">
+      <div class="container">
+        <div class="flagship-layout reveal">
+          <div class="flagship-copy">
+            <div class="eyebrow" data-i18n="m2aEyebrow">Flagship Benchmark · 2026</div>
+            <h2 class="flagship-title">Mind2Act World</h2>
+            <p class="flagship-sub" data-i18n="m2aSub">
+              An open-source diagnostic benchmark for bimanual robotic manipulation—systematically evaluating cognitive reasoning, precise execution, and closed-loop feedback composition.
+            </p>
+
+            <div class="flagship-pillars">
+              <span class="fp-tag" data-i18n="m2aP1">Mind · Reasoning</span>
+              <span class="fp-tag" data-i18n="m2aP2">Act · Execution</span>
+              <span class="fp-tag" data-i18n="m2aP3">Mind2Act · Closed-Loop</span>
+            </div>
+
+            <div class="flagship-metrics">
+              <div class="fm-item"><strong>30</strong><span data-i18n="m2aM1">Bimanual Tasks</span></div>
+              <div class="fm-item"><strong>5</strong><span data-i18n="m2aM2">Domains</span></div>
+              <div class="fm-item"><strong>180</strong><span data-i18n="m2aM3">Configurations</span></div>
+            </div>
+
+            <div class="flagship-actions">
+              <a class="flagship-btn-primary" href="https://mind2act-world.com/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="m2aWeb">Explore Benchmark</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="flagship-btn-ghost" href="https://arxiv.org/abs/2611.26444" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+              <a class="flagship-btn-ghost" href="https://github.com/Mind2Act-Benchmark/Mind2Act_World" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+
+          <a class="flagship-mosaic" href="https://mind2act-world.com/" target="_blank" rel="noopener noreferrer" aria-label="Explore Mind2Act World Benchmark">
+            <figure class="fm-tile">
+              <img src="./assets/portal/m2a-cooking.webp" alt="Mind2Act World — Long-Horizon Cooking task" width="720" height="540" loading="lazy" decoding="async" />
+              <figcaption data-i18n="m2aT1">Cooking</figcaption>
+            </figure>
+            <figure class="fm-tile">
+              <img src="./assets/portal/m2a-conveyor.webp" alt="Mind2Act World — Conveyor Meal Assembly task" width="720" height="540" loading="lazy" decoding="async" />
+              <figcaption data-i18n="m2aT2">Conveyor Assembly</figcaption>
+            </figure>
+            <figure class="fm-tile">
+              <img src="./assets/portal/m2a-bridge.webp" alt="Mind2Act World — Bridge Building task" width="720" height="540" loading="lazy" decoding="async" />
+              <figcaption data-i18n="m2aT3">Bridge Building</figcaption>
+            </figure>
+            <figure class="fm-tile">
+              <img src="./assets/portal/m2a-cake.webp" alt="Mind2Act World — Cake Decorating task" width="720" height="540" loading="lazy" decoding="async" />
+              <figcaption data-i18n="m2aT4">Cake Decorating</figcaption>
+            </figure>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Selected Research (Pure Editorial Publication Ledger) -->
+    <section class="section section-alt" id="research">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="researchEyebrow">Selected Work</div>
+            <h2 class="section-title" data-i18n="researchTitle">Featured Publications</h2>
+            <p class="section-sub" data-i18n="researchSub">
+              Recent representative papers spanning embodied world models, real-time VLA control, spatial benchmarks, and distributed training.
+            </p>
+          </div>
+          <a class="text-link" href="./zwang/publications.html">
+            <span data-i18n="allPubsLink">Full Publications (230+)</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="filter-tabs reveal" role="tablist" aria-label="Filter publications by group">
+          <button type="button" class="filter-tab active" data-filter="all" data-i18n="filterAll">All Groups</button>
+          <button type="button" class="filter-tab" data-filter="seea" data-i18n="filterSeea">Self-Evolving (SEEA)</button>
+          <button type="button" class="filter-tab" data-filter="edle" data-i18n="filterEdle">Efficient Embodiment (EDLE)</button>
+          <button type="button" class="filter-tab" data-filter="agentic" data-i18n="filterAgentic">Agentic &amp; Training</button>
+        </div>
+
+        <div class="pub-ledger reveal" id="pub-ledger"></div>
+      </div>
+    </section>
+
+    <!-- 05 / Faculty & Current Researchers -->
+    <section class="section" id="people">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow" data-i18n="peopleEyebrow">People</div>
+            <h2 class="section-title" data-i18n="peopleTitle">Faculty &amp; Researchers</h2>
+            <p class="section-sub" data-i18n="peopleSub">
+              Faculty advisors and current Ph.D. &amp; Master's researchers in Shenzhen.
+            </p>
+          </div>
+        </div>
+
+        <div class="faculty-grid reveal" id="faculty-grid"></div>
+
+        <div class="directory-block reveal">
+          <div class="directory-bar">
+            <div class="dir-tabs" role="tablist">
+              <button type="button" class="dir-tab active" id="tab-phd">Ph.D. Students</button>
+              <button type="button" class="dir-tab" id="tab-masters">Master's Students</button>
+            </div>
+            <div class="dir-legend">
+              <span><span class="group-dot" style="background:#3b5284;"></span>SEEA</span>
+              <span><span class="group-dot" style="background:#2f7d86;"></span>EDLE</span>
+              <span><span class="group-dot" style="background:#6e6582;"></span>Agentic</span>
+            </div>
+          </div>
+
+          <div class="student-grid" id="student-grid"></div>
+        </div>
+
+        <div class="photowall-block reveal" id="photowall">
+          <div class="photowall-head">
+            <div>
+              <div class="eyebrow" data-i18n="pwEyebrow">Life at MMLab@SIGS</div>
+              <h3 class="photowall-title" data-i18n="pwTitle">Group Photo Wall</h3>
+            </div>
+            <div class="photowall-controls">
+              <div class="photowall-dots" id="photowall-dots" role="tablist" aria-label="Photo slides"></div>
+              <div class="photowall-arrows">
+                <button type="button" class="pw-arrow" id="pw-prev" aria-label="Previous photo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="pw-arrow" id="pw-next" aria-label="Next photo">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="photowall-viewport">
+            <div class="photowall-track" id="photowall-track" tabindex="0" aria-label="Lab photo gallery"></div>
+            <button type="button" class="pw-float-btn prev" id="pw-float-prev" aria-label="Previous photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="pw-float-btn next" id="pw-float-next" aria-label="Next photo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Join Us (Contained Architectural Academic Card) -->
+    <section class="section join-section" id="join">
+      <div class="container">
+        <div class="join-card reveal">
+          <div class="join-grid">
+            <div class="join-copy">
+              <div class="eyebrow" data-i18n="joinEyebrow">Careers &amp; Collaboration</div>
+              <h2 data-i18n="joinTitle">Join MMLab@SIGS</h2>
+              <p data-i18n="joinDesc">
+                We welcome motivated Postdoctoral Researchers, Ph.D. &amp; Master's applicants, Undergraduate Interns, and industry partners passionate about embodied intelligence, world models, efficient AI, and distributed systems.
+              </p>
+
+              <div class="join-roles">
+                <span class="join-role" data-i18n="joinRole1">Postdocs</span>
+                <span class="join-role" data-i18n="joinRole2">Ph.D. &amp; M.S.</span>
+                <span class="join-role" data-i18n="joinRole3">Undergrad Interns</span>
+                <span class="join-role" data-i18n="joinRole4">Industry Collaboration</span>
+              </div>
+
+              <div class="hero-actions">
+                <a class="hero-btn-solid" href="https://mmlabsigs.notion.site/mmlab" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="joinApply">Application Guide</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a class="hero-btn-outline" href="http://zwang.inflexionlab.org/misc/available-time-slots.txt" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="joinBook">Book a Meeting</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="join-contact-card">
+              <h3 class="jc-heading" data-i18n="joinContactsHead">Direct Contacts</h3>
+              <div class="join-contacts">
+                <div class="jc-item">
+                  <span data-i18n="jc1">Postdoctoral Recruiting</span>
+                  <a href="mailto:wang_zhi@tsinghua.edu.cn">wang_zhi@tsinghua.edu.cn</a>
+                </div>
+                <div class="jc-item">
+                  <span data-i18n="jc2">Prospective Students &amp; Lab Inquiry</span>
+                  <a href="mailto:wangzhi@sz.tsinghua.edu.cn">wangzhi@sz.tsinghua.edu.cn</a>
+                </div>
+                <div class="jc-item">
+                  <span data-i18n="jc3">SEEA Group &amp; Visiting Scholars</span>
+                  <a href="mailto:jiangjingyanjlu@gmail.com">jiangjingyanjlu@gmail.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+
+  <!-- Clean Light Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <picture class="footer-logo-dark">
+            <source srcset="./assets/portal/mmlab-sigs-logo.webp" type="image/webp" />
+            <img class="footer-logo" src="./assets/portal/mmlab-sigs-logo.png" alt="mmlab@SIGS" width="126" height="28" />
+          </picture>
+          <picture class="footer-logo-light">
+            <source srcset="./assets/portal/mmlab-sigs-logo-light.webp" type="image/webp" />
+            <img class="footer-logo" src="./assets/portal/mmlab-sigs-logo-light.png" alt="mmlab@SIGS" width="126" height="28" />
+          </picture>
+          <p class="footer-addr" data-i18n="footerAddr">
+            Room 1708, Information Building, Tsinghua Campus, University Town of Shenzhen, Nanshan District, Shenzhen, China.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerGroups">Research Groups</h4>
+          <ul>
+            <li><a href="./self-evolving-embodied-agents-group/">Self-Evolving Embodied Agents (SEEA)</a></li>
+            <li><a href="./efficient-deep-learning-and-embodiment-group/">Efficient Deep Learning &amp; Embodiment (EDLE)</a></li>
+            <li><a href="./agentic-and-embodied-large-model-training-group/">Agentic &amp; Embodied Large Model Training</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerResources">Faculty &amp; Archives</h4>
+          <ul>
+            <li><a href="./zwang/">Prof. Zhi Wang (王智)</a></li>
+            <li><a href="./jyjiang/">Dr. Jingyan Jiang (姜婧妍)</a></li>
+            <li><a href="./zwang/publications.html">Full Publications</a></li>
+            <li><a href="./zwang/awards.html">Honors &amp; Awards</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© MMLab@SIGS · Tsinghua Shenzhen International Graduate School</span>
+        <a href="https://github.com/mmlab-sigs/groups" target="_blank" rel="noopener noreferrer">github.com/mmlab-sigs/groups ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/portal/data.js"></script>
+  <script src="./assets/portal/portal.js"></script>
 </body>
 </html>
