@@ -1,6 +1,5 @@
 - video: igen.mp4
-  selected: true
-  selected_rank: 6
+  selected: false
   embodied: true
   date: '2025-12-01'
   title: 'IGen: Scalable Data Generation for Robot Learning from Open-World Images'
@@ -16,7 +15,7 @@
   source_id: cvpr26-igen
 - video: RoboStream-preview.mp4
   selected: true
-  selected_rank: 4
+  selected_rank: 6
   embodied: true
   date: '2026-03-13'
   title: 'RoboStream: Weaving Spatio-Temporal Reasoning with Memory in Vision-Language Models for Robotics'
@@ -157,8 +156,7 @@
       url: https://github.com/ModelTC/RFQuant
   abstract: '本文提出一种无需重训练的模型量化方法 RFQuant，通过一次性权重耦合学习在保持模型精度的同时显著降低量化成本，为高效部署提供了实用方案。'
 - image: image 5.png
-  selected: true
-  selected_rank: 7
+  selected: false
   date: '2025-11-14'
   title: 'MoETTA: Test-Time Adaptation Under Mixed Distribution Shifts with MoE-LayerNorm'
   venue_html: <strong>AAAI</strong> 2026 (CCF-A)
@@ -200,7 +198,7 @@
   abstract: '本文提出面向 3D 几何模型的尾部分布感知后训练量化方法 TAPTQ，通过渐进式 coarse-to-fine 校准集构建、三分搜索量化区间优化和 TRE 引导的模块补偿，在提升量化精度的同时显著降低校准开销。'
 - image: neural_collapse_tta.png
   selected: true
-  selected_rank: 5
+  selected_rank: 7
   date: '2025-12-11'
   title: 'Neural Collapse in Test-Time Adaptation'
   venue_html: <strong>CVPR</strong> 2026 (CCF-A)
@@ -306,7 +304,7 @@
   abstract: 一种高效的后训练 3D 高斯压缩编解码器。引入视点相关与无关重要性度量标准，结合属性变换（如RAHT）和块量化策略，在大幅压缩体积的同时保留高质量渲染。
 - source_id: neurips26-ttabc
   selected: true
-  selected_rank: 3
+  selected_rank: 5
   title: What Drives Test-Time Adaptation for CLIP? A Controlled Empirical Study from an Update Perspective
   venue_html: <strong>NeurIPS</strong> 2026 · Evaluations and Datasets Track (CCF-A)
   date: '2026-06-12'
@@ -373,7 +371,7 @@
   selection_reason: General video retrieval is related to multimodal learning but has a weaker direct connection to self-evolving embodied agents.
 - source_id: neurips26-dsl
   selected: true
-  selected_rank: 2
+  selected_rank: 4
   title: Treat Domain-Specific Languages as Design Variables in LLM Agents
   venue_html: <strong>NeurIPS</strong> 2026 · Position Paper Track (CCF-A)
   date: '2026-01-01'
@@ -416,7 +414,7 @@
   selection_reason: Directly studies the design of reliable executable interfaces for LLM agents.
 - source_id: neurips26-eihmr
   selected: true
-  selected_rank: 1
+  selected_rank: 3
   title: 'EIHMR: Collaborative Human-Camera Estimation for Global Human Mesh Recovery'
   venue_html: <strong>NeurIPS</strong> 2026 (CCF-A)
   date: '2026-01-01'
@@ -453,3 +451,45 @@
   pdf_access_status: Full text verified from user-provided anonymous PDF on 2026-10-14; authenticated OpenReview access returned permission denied on 2026-10-13.
   selection_eligible: true
   selection_reason: Directly supports embodied perception through collaborative global human motion and camera reconstruction.
+- source_id: arxiv26-geniworld
+  selected: true
+  selected_rank: 2
+  embodied: true
+  date: '2026-08-06'
+  title: 'GeniWorld: A Generalizable Interactive World Model for Robotic Manipulation via Visual Actions'
+  venue_html: '<strong>arXiv</strong> 2026'
+  preprint_under_review: true
+  image: geniworld_overview.webp
+  image_fit: contain
+  links:
+    - label: Project
+      url: https://chenghaogu.github.io/GeniWorld/
+    - label: arXiv
+      url: https://arxiv.org/abs/2608.06332
+  tags:
+    - World Models
+    - Robot Manipulation
+    - Visual Actions
+  abstract: 'GeniWorld 利用 URDF 将机器人动作渲染为视觉条件，将机器人运动学与环境动态解耦，并通过自回归视频预测支持闭环控制。模型能泛化到未见场景，可用于评估机器人策略和生成训练轨迹。'
+- source_id: arxiv26-mind2act-world
+  selected: true
+  selected_rank: 1
+  embodied: true
+  date: '2026-11-19'
+  title: 'Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation'
+  venue_html: '<strong>arXiv</strong> 2026'
+  status: preprint
+  image: mind2act_world_overview.webp
+  image_fit: contain
+  links:
+    - label: Project
+      url: https://mind2act-world.com/
+    - label: arXiv
+      url: https://arxiv.org/abs/2611.26444
+    - label: Code
+      url: https://github.com/Mind2Act-Benchmark/Mind2Act_World
+  tags:
+    - Robot Manipulation
+    - Embodied AI
+    - Benchmark
+  abstract: 'Mind2Act World 包含 30 项仿真操作任务，分别评估机器人能否依据历史观测推理、精确执行动作，以及根据动作结果调整后续决策。基准在不同难度与场景条件下对比模型表现，并通过诊断报告定位失败环节。'
