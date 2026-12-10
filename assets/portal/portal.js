@@ -111,8 +111,11 @@
       footerAddr:
         "Room 1708, Information Building, Tsinghua Campus, University Town of Shenzhen, Nanshan District, Shenzhen, China.",
       footerGroups: "Research Groups",
-      footerResources: "Faculty & Archives",
-      footerCopy: "© mmlab@SIGS · Tsinghua Shenzhen International Graduate School",
+      footerFaculty: "Faculty",
+      footerArchives: "Resources",
+      footerPubs: "Full Publications",
+      footerAwards: "Honors & Awards",
+      footerApply: "Application Guide",
     },
     zh: {
       navAbout: "实验室简介",
@@ -211,8 +214,11 @@
 
       footerAddr: "中国深圳市南山区西丽大学城清华校区信息楼 1708 室",
       footerGroups: "研究小组",
-      footerResources: "导师主页与档案",
-      footerCopy: "© mmlab@SIGS · 清华大学深圳国际研究生院",
+      footerFaculty: "指导教师",
+      footerArchives: "资料与档案",
+      footerPubs: "全部论文列表",
+      footerAwards: "荣誉与奖项",
+      footerApply: "招生申请指南",
     },
   };
 
