@@ -360,7 +360,7 @@
     host.innerHTML = DATA.faculty
       .map((f) => {
         const avatar = f.photo
-          ? `<img src="${f.photo}" alt="${f.nameEn}" style="object-position:${f.photoPos || "50% 25%"};" loading="lazy" decoding="async" />`
+          ? `<img class="progressive-img" src="${f.photo}" alt="${f.nameEn}" width="120" height="120" style="object-position:${f.photoPos || "50% 25%"};" loading="lazy" decoding="async" />`
           : `<span class="faculty-monogram">${f.monogram}</span>`;
         const primary = state.lang === "zh" ? f.nameZh : f.nameEn;
         const secondary = state.lang === "zh" ? f.nameEn : f.nameZh;
@@ -388,6 +388,7 @@
         `;
       })
       .join("");
+    wireProgressiveImages(host);
   }
 
   function renderStudents() {
@@ -451,6 +452,20 @@
 
   let photoWallBound = false;
 
+  function wireProgressiveImages(scope) {
+    (scope || document).querySelectorAll("img.progressive-img").forEach((img) => {
+      if (img.dataset.progBound) return;
+      img.dataset.progBound = "1";
+      const mark = () => img.classList.add("is-loaded");
+      if (img.complete && img.naturalWidth > 0) {
+        mark();
+      } else {
+        img.addEventListener("load", mark, { once: true });
+        img.addEventListener("error", mark, { once: true });
+      }
+    });
+  }
+
   function renderPhotoWall() {
     const items = DATA.labMoments || [];
     const track = $("#photowall-track");
@@ -459,14 +474,20 @@
 
     if (!track.children.length) {
       track.innerHTML = items
-        .map(
-          (it, idx) => `
-            <div class="photowall-slide">
-              <img src="${it.src}" alt="MMLab@SIGS photo ${idx + 1}" style="object-position:${it.pos || "50% 50%"};" loading="${idx === 0 ? "eager" : "lazy"}" />
+        .map((it, idx) => {
+          const lqipStyle = it.lqip
+            ? ` style="background-image:url('${it.lqip}');background-position:${it.pos || "50% 50%"};"`
+            : "";
+          const srcsetAttr = it.srcset ? ` srcset="${it.srcset}" sizes="${it.sizes || "100vw"}"` : "";
+          return `
+            <div class="photowall-slide"${lqipStyle}>
+              <img class="progressive-img" src="${it.src}"${srcsetAttr} alt="MMLab@SIGS photo ${idx + 1}" style="object-position:${it.pos || "50% 50%"};" loading="lazy" decoding="async" />
             </div>
-          `
-        )
+          `;
+        })
         .join("");
+
+      wireProgressiveImages(track);
 
       dots.innerHTML = items
         .map(
@@ -749,6 +770,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderAll();
+    wireProgressiveImages(document);
     bindEvents();
   });
 })();

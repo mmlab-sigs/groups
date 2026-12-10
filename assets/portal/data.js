@@ -384,7 +384,7 @@ window.MMLAB_PORTAL = {
         en: "Former postdoctoral researcher at Tsinghua SIGS with Profs. Zhi Wang and Shu-Tao Xia; Ph.D. in CS from Jilin University. 50+ publications (1.3k+ citations) across CVPR, ECCV, NeurIPS, AAAI, ACM MM, ACL, and IEEE RTSS.",
         zh: "清华大学深圳国际研究生院博士后出站，吉林大学计算机博士。长期研究动态开放环境下的可靠自适应、长期记忆与时空推理，在 CVPR、ECCV、NeurIPS、AAAI、ACM MM、ACL 等发表论文 50 余篇。",
       },
-      photo: "./jyjiang/assets/images/jingyan-jiang-homepage.jpg",
+      photo: "./assets/portal/jingyan-jiang.webp",
       photoPos: "55% 20%",
       email: "jiangjingyanjlu@gmail.com",
       links: [
@@ -472,8 +472,11 @@ window.MMLAB_PORTAL = {
   labMoments: [
     {
       index: "01",
-      src: "./assets/portal/lab-gathering.webp",
+      src: "./assets/portal/lab-gathering-1600.webp",
+      srcset: "./assets/portal/lab-gathering-1600.webp 1600w, ./assets/portal/lab-gathering.webp 3200w",
+      sizes: "(max-width: 1280px) 100vw, 1240px",
       fallback: "./assets/portal/lab-gathering.jpg",
+      lqip: "data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAACwBgCdASokABQAPt1oq1CopiOiqrgIARAbiUATpnfRx8cBKge9VDy/rNA4Zg46nWdOJE8iFr8WKWzfU8Z4AAD947CS2/IibiE/+fysWAAHV4RRjKcUle8fNonx5Gx2ZTXUGJ21GU6h/7xkE/klbkqnnatOkc4NlrCMS1SC5IXAy8x3WwTXmU7PV5Dl2/La7xNJXOAl4qVHLCLZ8rjfUPFWqDPXRZn6pbc4zReYSKOVkds6xF/xRkj65TEofEquJyXAzzDLt3tLxLedKYBN0ZYy/TRMwJIIpyhdWk+T8up+mPU4Gz7uxtopGKPHHYI3Reww2NUKMSKmLiUoOgAjDH1Zh1ivURklb2Lyt4EaMu02tlG15BqlsjDk/Xh+Xpk4JvdDK1jZAAA=",
       pos: "50% 48%",
       tab: { en: "Lab 1701C", zh: "实验室合影" },
       caption: {
@@ -484,6 +487,7 @@ window.MMLAB_PORTAL = {
     {
       index: "02",
       src: "./self-evolving-embodied-agents-group/assets/images/optimized/team/group_photo3.jpg.webp",
+      lqip: "data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAADwBgCdASokABkAPt1ip06opaMiKrgMARAbiWUAzNPxhkJ7gK2FFkoH/xEu3ooKWzsucx1t8XHM4LcsbexcrrAAAP72P7MfGEFkY0jn7TwCjnwhOw/B0zo5J41ue/bxYkVDd6Pf9nOqDLqnzYx2ZZYn/xetDrLuWei2avpGu2tcdV57Zy6vwbAJ+5opjXl4P3Gp/dalnZyX0StX3zbnzUTucP79y9NzJTH7/LZQynjuxBso6XU8ut8svISAYx7N0GPSKzCONzFmnYYZFf8N2tqUxeyHcG7Ux1otCVBwmdAatqbCjpvRN3s+2IL8eZr+hBjaZBesNsjZtbsOWOHr/oKvfm5IrwAA",
       pos: "50% 55%",
       tab: { en: "Dapeng Retreat", zh: "大鹏团建" },
       caption: {
@@ -494,6 +498,7 @@ window.MMLAB_PORTAL = {
     {
       index: "03",
       src: "./self-evolving-embodied-agents-group/assets/images/optimized/team/group_photo2.jpg.webp",
+      lqip: "data:image/webp;base64,UklGRnABAABXRUJQVlA4IGQBAABQBwCdASokABgAPt1mqlCopSOiqrgIARAbiUAYHFczucuBNzHSRaLRNChEXt7+v+bGkxqPSNFA5Sf6XijFL6MW+bAAAP7kY+OORWaLcU96SO4OSafkL9ETTyusC8Txm+7hOYrX5WehQF48A4GVV2DDz2iWk84ssUTM/piLCsmsi16Sd+HUbSdkCskme/cbCdHDmtj0MdGILeqjPsPB+Mf0y4OorFgza1XMzWRIBRFkf8+pXhC1tYXPcJCLml2DXqunwIYJ1ctePFodK/sG8MSCdMNAZg6Vqp/hroc1J7jvkl/aLr8q86In67HnN+Lfr3pxexmK2Qs5U1RE3+OWGbK8XKB1VTlSllWuCPhBmbAjCw9Gt5/noojG8zJ3y5SvUanZ83o9rHhHBeIuPeIZzArUBbKIxAb2Ed776KFgqMmiobd0pph4yh+t75gILOGlSuX1yKJinfk+NoucyT4d3vO0i66AAA==",
       pos: "50% 42%",
       tab: { en: "Faculty–Student Portrait", zh: "师门全家福" },
       caption: {

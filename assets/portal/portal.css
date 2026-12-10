@@ -1840,6 +1840,18 @@ a.student-entry:hover .s-ext,
   scroll-snap-align: start;
   scroll-snap-stop: always;
   overflow: hidden;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: var(--surface-alt);
+}
+
+.progressive-img {
+  opacity: 0;
+  transition: opacity 0.34s ease;
+}
+
+.progressive-img.is-loaded {
+  opacity: 1;
 }
 
 .photowall-slide img {
@@ -2257,6 +2269,10 @@ html[lang="zh-CN"] .join-card h2 {
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .progressive-img {
+    opacity: 1;
     transition: none;
   }
   * {
