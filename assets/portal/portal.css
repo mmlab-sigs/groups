@@ -504,16 +504,6 @@ button {
   padding: 0;
 }
 
-.hero-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  margin-bottom: 22px;
-}
-
 .hero-display {
   margin: 0;
   font-family: var(--font-sans);
@@ -1769,7 +1759,7 @@ a.student-entry:hover .s-ext,
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  cursor: grab;
+  cursor: zoom-in;
 }
 
 .photowall-track::-webkit-scrollbar {
@@ -2186,6 +2176,93 @@ html[lang="zh-CN"] .join-card h2 {
 
 .footer-logo-light {
   display: none;
+}
+
+/* Photo Wall Lightbox */
+.pw-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(9, 10, 22, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 64px;
+}
+
+.pw-lightbox[hidden] {
+  display: none;
+}
+
+.pw-lb-stage {
+  margin: 0;
+  max-width: min(1240px, 88vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.pw-lb-stage img {
+  max-width: 100%;
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.pw-lb-stage figcaption {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+
+.pw-lb-close,
+.pw-lb-nav {
+  position: fixed;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.pw-lb-close:hover,
+.pw-lb-nav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.pw-lb-close {
+  top: 22px;
+  right: 26px;
+  width: 42px;
+  height: 42px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.pw-lb-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+}
+
+.pw-lb-nav.prev {
+  left: 22px;
+}
+
+.pw-lb-nav.next {
+  right: 22px;
 }
 
 /* ---------- Scroll Reveal ---------- */

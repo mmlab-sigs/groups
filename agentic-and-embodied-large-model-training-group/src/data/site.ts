@@ -4,7 +4,7 @@ export const site = {
   shortName: "MMLab @ SIGS",
   advisor: {
     name: "Prof. Zhi Wang",
-    url: "http://zwang.inflexionlab.org/",
+    url: "/groups/zwang/",
   },
   mission:
     "Turning the knowledge of large models into decisions and actions in open-world environments.",

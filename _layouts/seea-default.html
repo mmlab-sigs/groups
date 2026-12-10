@@ -1019,14 +1019,23 @@
         document.addEventListener('visibilitychange', updatePreviews);
         previewMotion.addEventListener('change', updatePreviews);
 
+        function applySeeaLang(lang) {
+            const isZh = lang === 'zh';
+            document.body.classList.toggle('lang-zh', isZh);
+            document.body.classList.toggle('lang-en', !isZh);
+            document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+        }
+        try {
+            const savedLang = localStorage.getItem('seea_lang') || localStorage.getItem('mmlab_portal_lang');
+            if (savedLang === 'zh' || savedLang === 'en') applySeeaLang(savedLang);
+        } catch (e) {}
+
         document.getElementById('lang-btn').addEventListener('click', function () {
-            if (document.body.classList.contains('lang-en')) {
-                document.body.classList.replace('lang-en', 'lang-zh');
-                document.documentElement.lang = 'zh-CN';
-            } else {
-                document.body.classList.replace('lang-zh', 'lang-en');
-                document.documentElement.lang = 'en';
-            }
+            const nextLang = document.body.classList.contains('lang-en') ? 'zh' : 'en';
+            applySeeaLang(nextLang);
+            try {
+                localStorage.setItem('seea_lang', nextLang);
+            } catch (e) {}
         });
 
         // Dynamic Navbar Scroll Logic
@@ -1114,30 +1123,6 @@
                     navMenuToggle.setAttribute('aria-expanded', 'false');
                 }
             }
-        });
-
-        // Publication card navigation: Project first, fallback to arXiv
-        document.querySelectorAll('.publication[data-card-url]').forEach((card) => {
-            const openCard = () => {
-                const url = card.getAttribute('data-card-url');
-                if (url) {
-                    window.location.href = url;
-                }
-            };
-
-            card.addEventListener('click', (event) => {
-                if (event.target.closest('a, button, input, textarea, select')) {
-                    return;
-                }
-                openCard();
-            });
-
-            card.addEventListener('keydown', (event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    openCard();
-                }
-            });
         });
     </script>
 </body>

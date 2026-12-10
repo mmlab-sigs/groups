@@ -619,7 +619,7 @@ layout: seea-default
 {% if pub.venue_html contains 'arXiv' or pub.venue_html contains 'ArXiv' or pub.venue_html contains 'Under Review' %}
 {% assign is_under_review = true %}
 {% endif %}
-<div class="publication" {% if card_url !="" %} data-card-url="{{ card_url }}" role="link" tabindex="0" {% endif %}>
+<div class="publication">
     <div class="pub-image">
         {% if pub.video %}
         {% include seea/video.html pub=pub %}
@@ -650,7 +650,9 @@ layout: seea-default
         </p>
         <div class="pub-links">
             {% for link in pub.links %}
-            [<a href="{{ link.url }}" target="_blank">{{ link.label }}</a>]
+            {% if link.url and link.url != "" %}
+            [<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>]
+            {% endif %}
             {% endfor %}
         </div>
         {% include seea/publication-tags.html pub=pub %}
@@ -683,7 +685,7 @@ layout: seea-default
                 <span class="lang-zh">副教授，清华大学深圳国际研究生院</span>
             </p>
             <p>
-                <a href="https://mmlab-sigs.github.io/groups/zwang/" target="_blank">
+                <a href="../zwang/">
                     <span class="lang-en">Personal Website</span>
                     <span class="lang-zh">个人主页</span>
                 </a> |

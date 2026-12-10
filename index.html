@@ -93,7 +93,6 @@
       </div>
 
       <div class="container hero-main">
-        <div class="hero-kicker" data-i18n="heroKicker">Tsinghua University · Shenzhen International Graduate School</div>
         <h1 class="hero-display">
           <span>mmlab</span><span class="sig-at">@SIGS</span>
         </h1>
@@ -404,8 +403,8 @@
         <div class="footer-col">
           <h4 data-i18n="footerFaculty">Faculty</h4>
           <ul>
-            <li><a href="./zwang/">Prof. Zhi Wang (王智)</a></li>
-            <li><a href="./jyjiang/">Dr. Jingyan Jiang (姜婧妍)</a></li>
+            <li><a href="./zwang/" data-href-en="./zwang/" data-href-zh="./zwang/index-zh.html">Prof. Zhi Wang (王智)</a></li>
+            <li><a href="./jyjiang/" data-href-en="./jyjiang/" data-href-zh="./jyjiang/zh/">Dr. Jingyan Jiang (姜婧妍)</a></li>
             <li><a href="https://mengyuan404.github.io/" target="_blank" rel="noopener noreferrer">Dr. Yuan Meng (孟媛)</a></li>
           </ul>
         </div>
@@ -421,6 +420,20 @@
       </div>
     </div>
   </footer>
+
+  <div class="pw-lightbox" id="pw-lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" hidden>
+    <button type="button" class="pw-lb-close" id="pw-lb-close" aria-label="Close preview">&times;</button>
+    <button type="button" class="pw-lb-nav prev" id="pw-lb-prev" aria-label="Previous photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <figure class="pw-lb-stage">
+      <img id="pw-lb-img" src="" alt="" />
+      <figcaption id="pw-lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="pw-lb-nav next" id="pw-lb-next" aria-label="Next photo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </div>
 
   <script src="./assets/portal/data.js"></script>
   <script src="./assets/portal/portal.js"></script>

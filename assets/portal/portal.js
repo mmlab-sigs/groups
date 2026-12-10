@@ -22,7 +22,6 @@
       navAlumni: "Alumni",
       navJoin: "Join Us",
 
-      heroKicker: "Tsinghua University · Shenzhen International Graduate School",
       heroTagline: "Multimedia Laboratory",
       heroSub:
         "Autonomous Multimedia Intelligence, Embodied Foundation Models, Efficient Real-Time VLA Systems, and Distributed Large-Model Training.",
@@ -126,7 +125,6 @@
       navAlumni: "校友去向",
       navJoin: "加入我们",
 
-      heroKicker: "清华大学深圳国际研究生院",
       heroTagline: "多媒体与具身智能实验室",
       heroSub:
         "聚焦自主多媒体智能、工业具身大模型、实时高效 VLA 控制与跨集群分布式训练，推动人工智能从数字世界走向真实物理世界。",
@@ -241,6 +239,9 @@
     });
     $$("[data-i18n-html]").forEach((el) => {
       el.innerHTML = t(el.dataset.i18nHtml);
+    });
+    $$("[data-href-en][data-href-zh]").forEach((el) => {
+      el.setAttribute("href", state.lang === "zh" ? el.dataset.hrefZh : el.dataset.hrefEn);
     });
     $$(".lang-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.lang === state.lang);
@@ -529,26 +530,71 @@
       { passive: true }
     );
 
-    // Desktop mouse drag-to-swipe support
+    // Lightbox photo preview on click (without dragging)
+    const lb = $("#pw-lightbox");
+    const lbImg = $("#pw-lb-img");
+    const lbCap = $("#pw-lb-cap");
+    let lbIdx = 0;
+
+    function showLightbox(idx) {
+      if (!lb || !lbImg) return;
+      lbIdx = (idx + items.length) % items.length;
+      const it = items[lbIdx];
+      lbImg.src = it.fullSrc || it.src;
+      lbImg.alt = (it.caption && it.caption[state.lang]) || `mmlab@SIGS photo ${lbIdx + 1}`;
+      if (lbCap) {
+        lbCap.textContent = (it.caption && it.caption[state.lang]) || "";
+      }
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      if (!lb || lb.hidden) return;
+      lb.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    $("#pw-lb-close")?.addEventListener("click", closeLightbox);
+    $("#pw-lb-prev")?.addEventListener("click", () => showLightbox(lbIdx - 1));
+    $("#pw-lb-next")?.addEventListener("click", () => showLightbox(lbIdx + 1));
+    lb?.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lb || lb.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") showLightbox(lbIdx - 1);
+      else if (e.key === "ArrowRight") showLightbox(lbIdx + 1);
+    });
+
+    // Desktop mouse drag-to-swipe + click-to-preview support
     let isDown = false;
     let startX = 0;
     let startScroll = 0;
+    let movedDist = 0;
     track.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "touch") return;
       isDown = true;
       startX = e.clientX;
       startScroll = track.scrollLeft;
+      movedDist = 0;
       track.classList.add("dragging");
       track.setPointerCapture(e.pointerId);
     });
     track.addEventListener("pointermove", (e) => {
       if (!isDown) return;
+      movedDist = Math.max(movedDist, Math.abs(e.clientX - startX));
       track.scrollLeft = startScroll - (e.clientX - startX);
     });
     const endDrag = () => {
       if (!isDown) return;
       isDown = false;
       track.classList.remove("dragging");
+      if (movedDist < 8) {
+        showLightbox(state.photoIdx);
+        return;
+      }
       const delta = track.scrollLeft - startScroll;
       const threshold = track.clientWidth * 0.14;
       if (delta > threshold) goTo(state.photoIdx + 1);
@@ -557,6 +603,10 @@
     };
     track.addEventListener("pointerup", endDrag);
     track.addEventListener("pointercancel", endDrag);
+    track.addEventListener("click", (e) => {
+      if (e.pointerType === "mouse") return;
+      if (movedDist < 8) showLightbox(state.photoIdx);
+    });
 
     // Keyboard navigation when focused
     track.addEventListener("keydown", (e) => {
@@ -731,6 +781,15 @@
     measureLayout();
     updateOnScroll();
 
+    const revealAboveFold = () => {
+      const limit = window.innerHeight * 0.98;
+      $$(".reveal:not(.is-visible)").forEach((el) => {
+        if (el.getBoundingClientRect().top <= limit) {
+          el.classList.add("is-visible");
+        }
+      });
+    };
+
     if ("IntersectionObserver" in window) {
       // Pause Hero breathing animations immediately once scrolled offscreen (0% GPU cost below fold)
       if (hero) {
@@ -746,15 +805,18 @@
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
-            if (e.isIntersecting) {
+            if (e.isIntersecting || e.boundingClientRect.top <= window.innerHeight) {
               e.target.classList.add("is-visible");
               io.unobserve(e.target);
             }
           });
         },
-        { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+        { threshold: 0, rootMargin: "0px 0px -12px 0px" }
       );
       $$(".reveal").forEach((el) => io.observe(el));
+      window.addEventListener("scroll", revealAboveFold, { passive: true });
+      window.addEventListener("hashchange", () => requestAnimationFrame(revealAboveFold));
+      revealAboveFold();
     } else {
       $$(".reveal").forEach((el) => el.classList.add("is-visible"));
     }

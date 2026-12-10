@@ -473,6 +473,7 @@ window.MMLAB_PORTAL = {
     {
       index: "01",
       src: "./assets/portal/lab-gathering-1600.webp",
+      fullSrc: "./assets/portal/lab-gathering.webp",
       srcset: "./assets/portal/lab-gathering-1600.webp 1600w, ./assets/portal/lab-gathering.webp 3200w",
       sizes: "(max-width: 1280px) 100vw, 1240px",
       fallback: "./assets/portal/lab-gathering.jpg",
@@ -486,6 +487,50 @@ window.MMLAB_PORTAL = {
     },
     {
       index: "02",
+      src: "./assets/portal/pw-2026-graduation.webp",
+      lqip: "data:image/webp;base64,UklGRl4BAABXRUJQVlA4IFIBAABwBwCdASokABgAPt1ipU2opaMiKqwBEBuJQBajcxTp9r8tSqY0MghHz0E5gl9QUuei2JM7O1XZKq3ESyA9zL4KQFmzwAD+3braG4KO1WSVHkvMnfclskF2vnfNtOgogeoMZdpsgDAbxTm52MfrugjMFypfHfvoryItvmechQD+b9jEIbb+igwpXeaXiPFYKm6mYq5AhEBIHOKpCAqlxb8S2CILhFTVXD8tv2DKQjFUHYkmanUEYr4Sfr88eIjFjRJMM13k4Q2+Ub0gwPvjV8LLEk3/O+R7cA1JsesHTOpiuVcKMtDK6fLCyWfQsCOzMBdX1DVWNZ3JLU4VsWZokaF9E62F8kujdxNkw3hQwzzSEXYVWa1cRWLEA/3ovbHG6XMhpzYoZF+19+wOm3UT+x9kLXMjXcwFibvmPPr6m0rP3JdoLCILfR70pdNM0Bm5FLMAAA==",
+      pos: "50% 62%",
+      tab: { en: "2026 Graduation", zh: "2026 毕业聚餐" },
+      caption: {
+        en: "mmlab@SIGS 2026 Graduation Dinner · Shenzhen",
+        zh: "mmlab@SIGS 2026 年毕业聚餐合影 · 深圳",
+      },
+    },
+    {
+      index: "03",
+      src: "./assets/portal/pw-2025-annual.webp",
+      lqip: "data:image/webp;base64,UklGRpoBAABXRUJQVlA4II4BAADwBwCdASokABgAPt1iqE+opSOiKqgBEBuJQBahIS/FOPvvq/A0l8znyMlz75WH81t9CRoVjAGs4cB7zHqB7isFXDTWZ0+KEwAA/LSO5f8Xpur1YMrD2a1jSZjDUnynUOtYTaWteriyZZRN7iftEFClJVNlm2k2ZAZX/CyDbOmaDbeDEQ3YPlzrfkJDQTZFBruznUFHNrm5FUbcM3gktPsXanPv/IDZpA6b1CHQCeBV2SuyaROP2SmsUjY/YFlUvnQMlzL4Xp4wrO0Vgy5DKhBzGJqdpCL/jVgcRowqX/dfQzJmQ9jZPcsiUc9DyPOuqaRgRinmA8ojD29+PatcyHnYfHkAwkOHXDE6hGPF/2hollmnwcIovF0ylGQ+Hu1flQMbEFAix55KodVdsjofm8oliqxufBGYMIiyxtVyoDdNoIJm/35Twq0B28X2Aofoz+/vWPaeO2Z8OxM8xL5mGDfNPCboa1cw3xyf2CBlRC+ZQh+YjvQUmyzSTia79++fztadyk8DZVE4Xpvc3AAAAA==",
+      pos: "50% 45%",
+      tab: { en: "2025 Annual Meeting", zh: "2025 年会现场" },
+      caption: {
+        en: "mmlab@SIGS 2025 Annual Meeting · Tsinghua SIGS",
+        zh: "mmlab@SIGS 2025 年度总结大会合影",
+      },
+    },
+    {
+      index: "04",
+      src: "./assets/portal/pw-2025-hengqin.webp",
+      lqip: "data:image/webp;base64,UklGRkoBAABXRUJQVlA4ID4BAAAQBwCdASokABgAPt1cpk0opSOiNVQIARAbiWMAwvpspVA93TefXnVur6f2pM5o15roMsLez8FLHU09ahA2ebRjwAD+7VV/mpMtbYZyD/W1CwQYAVc/FGuTUwbL2b5J7e/MJq4dzwjcuIk8vcTLrgeaL+dav9zpQZA/pJuJXyG1hrcxSPctDIZckOgjt6RGU0Vj8bEAjLv8e0WVSIzqDi1Wbyo6X/WaJMMO4fZFS0voqqct1NrhID6tYk1obefu/WbiucGEWVd5ShNhixj2Cha4S0vADTEOSf4HZhmfqAjoYBmPmUsJ8HKDu31/scVA3AOvBgwlmqH1+XCchT3bYXBXLrLCRj/PfoKfHSnCEfyJnQL8IFAe26BISkSZaEEoE9uyt5zbAraxT1dGgNodrWBszGg2AKbYBhsRNuxVCAA=",
+      pos: "50% 58%",
+      tab: { en: "2025 Hengqin Retreat", zh: "2025 珠海横琴" },
+      caption: {
+        en: "mmlab@SIGS 2025 Annual Retreat · Hengqin, Zhuhai",
+        zh: "mmlab@SIGS 2025 年会团建 · 珠海横琴",
+      },
+    },
+    {
+      index: "05",
+      src: "./assets/portal/pw-2024-annual.webp",
+      lqip: "data:image/webp;base64,UklGRowBAABXRUJQVlA4IIABAACQBwCdASokABgAPtVeokyoJaMiMBqtUQAaiWoAnTv/0gbsugA8nRXD349WeXzHNYJm3eRS6KvyqPyA745TZVsZ/hwg4wAA/P/ncRw6vAk/xduK3ORWhpDC9BunlKXZxHMueQ2FRg6a9JPOqovXDo6uAPp8qKhwZHX/RIizJnvsumTj0LH3wBuNPez/B85WCOe/SU9K48184BzLvUCH7U+1vcF788l7UQZ3cX/Rl8lOPfikUow17oEhgG7TytTgsG9GgPoEd73wbJeTayr9Q53fFUFqo4a9QjO8YbHCYSGf9HCiUh5o4FhF9knQCCGBiA0JHIYstOAwEPj+sUs1crYcTR97RAgng8TeNa0FlPasHEG4e8+PjlHlK3amE8ekOaAlQ8QuAR/v76Xeiw4bVhdzB09TH6h/j4v+KvinhmLEkEoX1syh92ro61DqKGFGtiAQgutYOvhW0H37OYQj83Ke6I0XkMEcM+lqGfpowtOUpmXD+CwcV8HGVZ3AYlrQAAA=",
+      pos: "50% 54%",
+      tab: { en: "2024 Annual Meeting", zh: "2024 年终总结" },
+      caption: {
+        en: "mmlab@SIGS 2024 Annual Summary Meeting · Jan 2025",
+        zh: "mmlab@SIGS 2024 年终总结会议合影 · 2025.01",
+      },
+    },
+    {
+      index: "06",
       src: "./self-evolving-embodied-agents-group/assets/images/optimized/team/group_photo3.jpg.webp",
       lqip: "data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAADwBgCdASokABkAPt1ip06opaMiKrgMARAbiWUAzNPxhkJ7gK2FFkoH/xEu3ooKWzsucx1t8XHM4LcsbexcrrAAAP72P7MfGEFkY0jn7TwCjnwhOw/B0zo5J41ue/bxYkVDd6Pf9nOqDLqnzYx2ZZYn/xetDrLuWei2avpGu2tcdV57Zy6vwbAJ+5opjXl4P3Gp/dalnZyX0StX3zbnzUTucP79y9NzJTH7/LZQynjuxBso6XU8ut8svISAYx7N0GPSKzCONzFmnYYZFf8N2tqUxeyHcG7Ux1otCVBwmdAatqbCjpvRN3s+2IL8eZr+hBjaZBesNsjZtbsOWOHr/oKvfm5IrwAA",
       pos: "50% 55%",
@@ -496,7 +541,7 @@ window.MMLAB_PORTAL = {
       },
     },
     {
-      index: "03",
+      index: "07",
       src: "./self-evolving-embodied-agents-group/assets/images/optimized/team/group_photo2.jpg.webp",
       lqip: "data:image/webp;base64,UklGRnABAABXRUJQVlA4IGQBAABQBwCdASokABgAPt1mqlCopSOiqrgIARAbiUAYHFczucuBNzHSRaLRNChEXt7+v+bGkxqPSNFA5Sf6XijFL6MW+bAAAP7kY+OORWaLcU96SO4OSafkL9ETTyusC8Txm+7hOYrX5WehQF48A4GVV2DDz2iWk84ssUTM/piLCsmsi16Sd+HUbSdkCskme/cbCdHDmtj0MdGILeqjPsPB+Mf0y4OorFgza1XMzWRIBRFkf8+pXhC1tYXPcJCLml2DXqunwIYJ1ctePFodK/sG8MSCdMNAZg6Vqp/hroc1J7jvkl/aLr8q86In67HnN+Lfr3pxexmK2Qs5U1RE3+OWGbK8XKB1VTlSllWuCPhBmbAjCw9Gt5/noojG8zJ3y5SvUanZ83o9rHhHBeIuPeIZzArUBbKIxAb2Ed776KFgqMmiobd0pph4yh+t75gILOGlSuX1yKJinfk+NoucyT4d3vO0i66AAA==",
       pos: "50% 42%",
