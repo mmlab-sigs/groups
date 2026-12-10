@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MMLab@SIGS Portal — Rendering & Bilingual Controller
+   mmlab@SIGS Portal — Rendering & Bilingual Controller
    ========================================================================== */
 
 (function () {
@@ -23,23 +23,16 @@
       navJoin: "Join Us",
 
       heroKicker: "Tsinghua University · Shenzhen International Graduate School",
-      heroLine1: "",
-      heroLine2: "mmlab",
-      heroAt: "@SIGS",
+      heroTagline: "Multimedia Laboratory",
       heroSub:
         "Autonomous Multimedia Intelligence, Embodied Foundation Models, Efficient Real-Time VLA Systems, and Distributed Large-Model Training.",
       heroBtnGroups: "Research Groups",
       heroBtnJoin: "Join Us",
-      stat1Label: "Publications",
-      stat2Label: "Research Groups",
-      stat3Label: "Ph.D. & M.S. Students",
-      stat4Label: "Graduates",
-      scrollCue: "Scroll ↓",
 
-      aboutEyebrow: "About / MMLab@SIGS",
+      aboutEyebrow: "About / <span class='brand-mark'>mmlab@SIGS</span>",
       aboutTitle: "From Digital Perception to Physical Embodied Intelligence",
       aboutP1:
-        "At MMLab@SIGS (Tsinghua Shenzhen International Graduate School), led by <a class='inline-accent' href='./zwang/'>Prof. Zhi Wang</a> together with <a class='inline-accent' href='./jyjiang/'>Dr. Jingyan Jiang</a> and <a class='inline-accent' href='https://mengyuan404.github.io/' target='_blank' rel='noopener noreferrer'>Dr. Yuan Meng</a>, we conduct interdisciplinary research across autonomous multimedia intelligence, industrial foundation models, embodied AI, and distributed machine learning.",
+        "At mmlab@SIGS (Tsinghua Shenzhen International Graduate School), led by <a class='inline-accent' href='./zwang/'>Prof. Zhi Wang</a> together with <a class='inline-accent' href='./jyjiang/'>Dr. Jingyan Jiang</a> and <a class='inline-accent' href='https://mengyuan404.github.io/' target='_blank' rel='noopener noreferrer'>Dr. Yuan Meng</a>, we conduct interdisciplinary research across autonomous multimedia intelligence, industrial foundation models, embodied AI, and distributed machine learning.",
       aboutP2:
         "Building on our long-standing foundations in large-scale networked multimedia systems, we advance an integrated paradigm of autonomous perception, intelligent generation, and self-organizing execution—backed by 230+ <a class='inline-accent' href='./zwang/publications.html'>publications</a> in CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, AAAI, ACM MM, SIGCOMM, and IEEE TPAMI/TMM.",
       ap1: "Autonomous Multimedia Intelligence",
@@ -55,7 +48,7 @@
         "Enter each group's dedicated site for project pages, open-source code, demos, and team updates.",
       exploreGroup: "Explore Group",
 
-      newsEyebrow: "MMLab@SIGS",
+      newsEyebrow: "<span class='brand-mark'>mmlab@SIGS</span>",
       newsTitle: "News & Milestones",
 
       m2aEyebrow: "Flagship Benchmark · 2026",
@@ -89,7 +82,7 @@
         "Faculty advisors and current Ph.D. & Master's researchers in Shenzhen.",
       tabPhd: "Ph.D. Students",
       tabMasters: "Master's Students",
-      pwEyebrow: "Life at MMLab@SIGS",
+      pwEyebrow: "Life at <span class='brand-mark'>mmlab@SIGS</span>",
       pwTitle: "Group Photo Wall",
 
       alumniEyebrow: "Alumni Network",
@@ -101,7 +94,7 @@
         "Selected recent alumni destinations listed above; historical cohort records are continuously updated.",
 
       joinEyebrow: "Careers & Collaboration",
-      joinTitle: "Join MMLab@SIGS",
+      joinTitle: "Join <span class='brand-mark'>mmlab@SIGS</span>",
       joinDesc:
         "We welcome motivated Postdoctoral Researchers, Ph.D. & Master's applicants, Undergraduate Interns, and industry partners passionate about embodied intelligence, world models, efficient AI, and distributed systems.",
       joinApply: "Application Guide",
@@ -119,7 +112,7 @@
         "Room 1708, Information Building, Tsinghua Campus, University Town of Shenzhen, Nanshan District, Shenzhen, China.",
       footerGroups: "Research Groups",
       footerResources: "Faculty & Archives",
-      footerCopy: "© MMLab@SIGS · Tsinghua Shenzhen International Graduate School",
+      footerCopy: "© mmlab@SIGS · Tsinghua Shenzhen International Graduate School",
     },
     zh: {
       navAbout: "实验室简介",
@@ -130,24 +123,17 @@
       navAlumni: "校友去向",
       navJoin: "加入我们",
 
-      heroKicker: "清华大学深圳国际研究生院 · MMLab@SIGS",
-      heroLine1: "多媒体与具身",
-      heroLine2: "智能实验室",
-      heroAt: "@SIGS",
+      heroKicker: "清华大学深圳国际研究生院",
+      heroTagline: "多媒体与具身智能实验室",
       heroSub:
         "聚焦自主多媒体智能、工业具身大模型、实时高效 VLA 控制与跨集群分布式训练，推动人工智能从数字世界走向真实物理世界。",
       heroBtnGroups: "进入三大研究小组",
       heroBtnJoin: "加入我们",
-      stat1Label: "学术论文",
-      stat2Label: "研究小组",
-      stat3Label: "在读硕博生",
-      stat4Label: "往届毕业生",
-      scrollCue: "向下浏览 ↓",
 
-      aboutEyebrow: "关于我们 / MMLAB@SIGS",
+      aboutEyebrow: "关于我们 / <span class='brand-mark'>mmlab@SIGS</span>",
       aboutTitle: "从数字感知走向物理世界的具身智能",
       aboutP1:
-        "MMLab@SIGS 隶属清华大学深圳国际研究生院，由<a class='inline-accent' href='./zwang/index-zh.html'>王智副教授</a>牵头，联合<a class='inline-accent' href='./jyjiang/zh/'>姜婧妍研究员</a>与<a class='inline-accent' href='https://mengyuan404.github.io/' target='_blank' rel='noopener noreferrer'>孟媛老师</a>共同指导，长期深耕自主多媒体智能、工业大模型、具身智能与分布式机器学习的交叉前沿。",
+        "mmlab@SIGS 隶属清华大学深圳国际研究生院，由<a class='inline-accent' href='./zwang/index-zh.html'>王智副教授</a>牵头，联合<a class='inline-accent' href='./jyjiang/zh/'>姜婧妍研究员</a>与<a class='inline-accent' href='https://mengyuan404.github.io/' target='_blank' rel='noopener noreferrer'>孟媛老师</a>共同指导，长期深耕自主多媒体智能、工业大模型、具身智能与分布式机器学习的交叉前沿。",
       aboutP2:
         "依托课题组在大规模网络多媒体系统上的长期积累，实验室推进“自主感知—智能生成—自组织执行”的一体化范式，已在 CVPR、ICCV、ECCV、NeurIPS、ICML、ICLR、AAAI、ACM MM、SIGCOMM 与 IEEE TPAMI/TMM 等顶级会议期刊发表 <a class='inline-accent' href='./zwang/publications.html'>230 余篇论文</a>。",
       ap1: "自主多媒体智能",
@@ -163,7 +149,7 @@
         "点击进入各研究小组独立主页，浏览完整项目演示、开源代码、论文列表与团队信息。",
       exploreGroup: "进入小组主页",
 
-      newsEyebrow: "MMLab@SIGS",
+      newsEyebrow: "<span class='brand-mark'>mmlab@SIGS</span>",
       newsTitle: "近期动态与亮点",
 
       m2aEyebrow: "旗舰开源基准 · 2026",
@@ -197,7 +183,7 @@
         "课题组指导教师与来自三大研究小组的在读博士生、硕士生名录。",
       tabPhd: "博士研究生",
       tabMasters: "硕士研究生",
-      pwEyebrow: "Life at MMLab@SIGS",
+      pwEyebrow: "Life at <span class='brand-mark'>mmlab@SIGS</span>",
       pwTitle: "实验室照片墙",
 
       alumniEyebrow: "Alumni Network",
@@ -209,7 +195,7 @@
         "上方展示已整理的部分近期校友去向，历届完整校友档案持续补充中。",
 
       joinEyebrow: "Careers & Collaboration",
-      joinTitle: "欢迎加入 MMLab@SIGS",
+      joinTitle: "欢迎加入 <span class='brand-mark'>mmlab@SIGS</span>",
       joinDesc:
         "实验室常年招收博士后、博士与硕士研究生及本科科研实习生，并开放具身智能与工业大模型产学研合作。欢迎数理扎实、热爱动手构建真实系统的同学联系。",
       joinApply: "查看申请指南",
@@ -226,7 +212,7 @@
       footerAddr: "中国深圳市南山区西丽大学城清华校区信息楼 1708 室",
       footerGroups: "研究小组",
       footerResources: "导师主页与档案",
-      footerCopy: "© MMLab@SIGS · 清华大学深圳国际研究生院",
+      footerCopy: "© mmlab@SIGS · 清华大学深圳国际研究生院",
     },
   };
 
@@ -481,7 +467,7 @@
           const srcsetAttr = it.srcset ? ` srcset="${it.srcset}" sizes="${it.sizes || "100vw"}"` : "";
           return `
             <div class="photowall-slide"${lqipStyle}>
-              <img class="progressive-img" src="${it.src}"${srcsetAttr} alt="MMLab@SIGS photo ${idx + 1}" style="object-position:${it.pos || "50% 50%"};" loading="lazy" decoding="async" />
+              <img class="progressive-img" src="${it.src}"${srcsetAttr} alt="mmlab@SIGS photo ${idx + 1}" style="object-position:${it.pos || "50% 50%"};" loading="lazy" decoding="async" />
             </div>
           `;
         })

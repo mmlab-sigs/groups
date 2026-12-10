@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MMLab@SIGS Portal — Structured Academic Content
+   mmlab@SIGS Portal — Structured Academic Content
    Single source of truth for Groups, News, Highlights, Faculty, People & Alumni.
    ========================================================================== */
 
@@ -171,7 +171,7 @@ window.MMLAB_PORTAL = {
     {
       id: "mind2act-world",
       group: "seea",
-      groupShort: "MMLab@SIGS",
+      groupShort: "SEEA",
       venue: "Benchmark 2026",
       title: "Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation",
       authors: "Yuzhi Huang, Jie Wu, Fanding Huang, Junchao Lin, Weichen Zhang, Ziyi Xiong, ..., Jingyan Jiang, Zhi Wang",
@@ -271,7 +271,7 @@ window.MMLAB_PORTAL = {
       groupShort: "SEEA",
       venue: "NeurIPS 2026",
       title: "EIHMR: Collaborative Human-Camera Estimation for Global Human Mesh Recovery",
-      authors: "MMLab@SIGS SEEA Group",
+      authors: "mmlab@SIGS SEEA Group",
       summary: {
         en: "Couples fixed-view local motion optimization with motion-aware SLAM to recover globally coherent 3D human motion and camera trajectories from monocular video.",
         zh: "协同固定视角局部运动优化与运动感知 SLAM，精准重建移动单目视频中的全局人体姿态与相机轨迹。",
@@ -480,8 +480,8 @@ window.MMLAB_PORTAL = {
       pos: "50% 48%",
       tab: { en: "Lab 1701C", zh: "实验室合影" },
       caption: {
-        en: "MMLab@SIGS Group Gathering · Student Lab 1701C, Information Building",
-        zh: "MMLab@SIGS 课题组合影 · 清华 SIGS 信息楼 1701C 实验室",
+        en: "mmlab@SIGS Group Gathering · Student Lab 1701C, Information Building",
+        zh: "mmlab@SIGS 课题组合影 · 清华 SIGS 信息楼 1701C 实验室",
       },
     },
     {
@@ -491,8 +491,8 @@ window.MMLAB_PORTAL = {
       pos: "50% 55%",
       tab: { en: "Dapeng Retreat", zh: "大鹏团建" },
       caption: {
-        en: "MMLab@SIGS Annual Retreat · Dapeng Fortress, Shenzhen",
-        zh: "MMLab@SIGS 课题组团建 · 深圳大鹏所城（“挽浪逐风，志在山海”）",
+        en: "mmlab@SIGS Annual Retreat · Dapeng Fortress, Shenzhen",
+        zh: "mmlab@SIGS 课题组团建 · 深圳大鹏所城（“挽浪逐风，志在山海”）",
       },
     },
     {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MMLab@SIGS Portal — Exhibition-Grade Academic Design System
+   mmlab@SIGS Portal — Exhibition-Grade Academic Design System
    Inspired by MMLab@HKU (bold typographic poster + color blocks) &
    MMLab@NTU (editorial monoliths + news ledger), anchored in mmlab@SIGS
    prism-indigo-violet-cyan visual identity.
@@ -354,14 +354,14 @@ button {
   border-bottom: 0;
 }
 
-/* ---------- Academic Hero (Deep Nocturnal Slate-Indigo + Scholarly Serif) ---------- */
+/* ---------- Pure Exhibition Poster Hero (Logo-Harmonized Breathing Prism) ---------- */
 .hero {
   position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 132px 0 42px;
+  justify-content: center;
+  padding: 112px 0 88px;
   color: #ffffff;
   overflow: hidden;
   contain: layout paint;
@@ -405,12 +405,12 @@ button {
 
 .hero-art svg {
   position: absolute;
-  right: -4%;
-  top: 50%;
+  right: -3%;
+  top: 52%;
   transform: translateY(-50%);
-  width: min(760px, 64vw);
+  width: min(860px, 66vw);
   height: auto;
-  opacity: 0.56;
+  opacity: 0.64;
   z-index: 1;
 }
 
@@ -501,38 +501,28 @@ button {
 .hero-main {
   position: relative;
   z-index: 2;
-  margin-block: auto;
-  padding: 28px 0 40px;
+  padding: 0;
 }
 
 .hero-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 22px;
 }
 
 .hero-display {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(3.6rem, 7.2vw, 6.2rem);
+  font-size: clamp(4.4rem, 9.4vw, 8rem);
   font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.028em;
+  line-height: 0.98;
+  letter-spacing: -0.036em;
   text-transform: none;
   color: rgba(255, 255, 255, 0.98);
-  max-width: 18ch;
-}
-
-.hero-display .hero-line-1 {
-  display: block;
-}
-
-.hero-display .hero-line-1:empty {
-  display: none;
 }
 
 .hero-display .sig-at {
@@ -540,29 +530,30 @@ button {
   font-weight: 400;
   font-style: normal;
   color: var(--brand-accent-light);
-  margin-left: 0.03em;
-  letter-spacing: -0.015em;
+  margin-left: 0.025em;
+  letter-spacing: -0.018em;
 }
 
-html[lang="zh-CN"] .hero-display .sig-at {
-  margin-left: 0.12em;
+.hero-tagline {
+  margin: 22px 0 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.22rem, 1.9vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-html[lang="zh-CN"] .hero-display {
-  font-size: clamp(2.65rem, 5vw, 4.4rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  max-width: 16ch;
+html[lang="zh-CN"] .hero-tagline {
+  letter-spacing: 0.04em;
+  font-weight: 600;
 }
 
 .hero-sub {
-  margin: 26px 0 38px;
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.84);
-  max-width: 58ch;
+  margin: 16px 0 42px;
+  font-size: clamp(0.98rem, 1.24vw, 1.12rem);
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 54ch;
   font-weight: 400;
 }
 
@@ -616,51 +607,6 @@ html[lang="zh-CN"] .hero-display {
   transform: translateY(-1px);
 }
 
-.hero-footer-strip {
-  position: relative;
-  z-index: 2;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 36px;
-}
-
-.hero-stat {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.hero-stat strong {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: #ffffff;
-}
-
-.hero-stat span {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.hero-scroll-cue {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.68);
-}
-
 /* ---------- Shared Section Architecture ---------- */
 .section {
   padding: 96px 0;
@@ -681,6 +627,10 @@ html[lang="zh-CN"] .hero-display {
   text-transform: uppercase;
   color: var(--brand-indigo);
   margin-bottom: 10px;
+}
+
+.brand-mark {
+  text-transform: none;
 }
 
 .section-title {
@@ -2336,7 +2286,7 @@ html[lang="zh-CN"] .join-card h2 {
   }
   .hero {
     min-height: 86vh;
-    padding: 112px 0 32px;
+    padding: 108px 0 64px;
   }
   .section {
     padding: 64px 0;
