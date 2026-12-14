@@ -2199,5 +2199,255 @@ var authorList = {
 	Yufeng : {
 		name : "Yufeng Yao",
 		web : "#"
+	},
+
+	WeichenZhang : {
+		name : "Weichen Zhang",
+		web : "#"
+	},
+
+	YangLi : {
+		name : "Yang Li",
+		web : "#"
+	},
+
+	ZhengweiXie : {
+		name : "Zhengwei Xie",
+		web : "#"
+	},
+
+	YuzhengZhang : {
+		name : "Yuzheng Zhang",
+		web : "#"
+	},
+
+	YucheLiu : {
+		name : "Yuche Liu",
+		web : "#"
+	},
+
+	HongyiYang : {
+		name : "Hongyi Yang",
+		web : "#"
+	},
+
+	ShixiangTang : {
+		name : "Shixiang Tang",
+		web : "#"
+	},
+
+	HakanAktas : {
+		name : "Hakan Aktas",
+		web : "#"
+	},
+
+	AdamWu : {
+		name : "Adam Wu",
+		web : "#"
+	},
+
+	ChenxinLi : {
+		name : "Chenxin Li",
+		web : "#"
+	},
+
+	XinyuanWang : {
+		name : "Xinyuan Wang",
+		web : "#"
+	},
+
+	TianyiBai : {
+		name : "Tianyi Bai",
+		web : "#"
+	},
+
+	JiaweiWang : {
+		name : "Jiawei Wang",
+		web : "#"
+	},
+
+	MingleiLi : {
+		name : "Minglei Li",
+		web : "#"
+	},
+
+	HengYu : {
+		name : "Heng Yu",
+		web : "#"
+	},
+
+	EhsanAdeli : {
+		name : "Ehsan Adeli",
+		web : "#"
+	},
+
+	MinchenLi : {
+		name : "Minchen Li",
+		web : "#"
+	},
+
+	YongLuLi : {
+		name : "Yong-Lu Li",
+		web : "#"
+	},
+
+	CengizOztireli : {
+		name : "Cengiz Öztireli",
+		web : "#"
+	},
+
+	HuazheXu : {
+		name : "Huazhe Xu",
+		web : "#"
+	},
+
+	ChaoYu : {
+		name : "Chao Yu",
+		web : "#"
+	},
+
+	WeitaoZhou : {
+		name : "Weitao Zhou",
+		web : "#"
+	},
+
+	ChengChi : {
+		name : "Cheng Chi",
+		web : "#"
+	},
+
+	MeiyuanZhu : {
+		name : "Meiyuan Zhu",
+		web : "#"
+	},
+
+	YajunWang : {
+		name : "Yajun Wang",
+		web : "#"
+	},
+
+	YuanNi : {
+		name : "Yuan Ni",
+		web : "#"
+	},
+
+	XiaohangWang : {
+		name : "Xiaohang Wang",
+		web : "#"
+	},
+
+	TianluPan : {
+		name : "Tianlu Pan",
+		web : "#"
+	},
+
+	HaifengWang : {
+		name : "Haifeng Wang",
+		web : "#"
+	},
+
+	ShuaiMa : {
+		name : "Shuai Ma",
+		web : "#"
+	},
+
+	HanyangYu : {
+		name : "Hanyang Yu",
+		web : "#"
+	},
+
+	JingboZhang : {
+		name : "Jingbo Zhang",
+		web : "#"
+	},
+
+	HaitaoLin : {
+		name : "Haitao Lin",
+		web : "#"
+	},
+
+	WenyaoZhang : {
+		name : "Wenyao Zhang",
+		web : "#"
+	},
+
+	XiaoyuZhan : {
+		name : "Xiaoyu Zhan",
+		web : "#"
+	},
+
+	KeYang : {
+		name : "Ke Yang",
+		web : "#"
+	},
+
+	ChongboSun : {
+		name : "Chongbo Sun",
+		web : "#"
+	},
+
+	XuefengTao : {
+		name : "Xuefeng Tao",
+		web : "#"
+	},
+
+	LeZhang : {
+		name : "Le Zhang",
+		web : "#"
+	},
+
+	ShaokangHe : {
+		name : "Shaokang He",
+		web : "#"
+	},
+
+	JingYu : {
+		name : "Jing Yu",
+		web : "#"
+	},
+
+	KaiZhu : {
+		name : "Kai Zhu",
+		web : "#"
+	},
+
+	YijunLiu : {
+		name : "Yijun Liu",
+		web : "#"
+	},
+
+	YinxinZhang : {
+		name : "Yinxin Zhang",
+		web : "#"
+	},
+
+	MingcaiZhou : {
+		name : "Mingcai Zhou",
+		web : "#"
+	},
+
+	YuweiLiu : {
+		name : "Yuwei Liu",
+		web : "#"
+	},
+
+	JiehengZhang : {
+		name : "Jieheng Zhang",
+		web : "#"
+	},
+
+	YuweiZhou : {
+		name : "Yuwei Zhou",
+		web : "#"
+	},
+
+	ZhixinLai : {
+		name : "Zhixin Lai",
+		web : "#"
+	},
+
+	KeZhang : {
+		name : "Ke Zhang",
+		web : "#"
 	}
 };

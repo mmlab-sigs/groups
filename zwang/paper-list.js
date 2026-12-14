@@ -227,6 +227,19 @@ var conferencePapers = new Array (
 	},
 	
 	{
+		id : "cvpr26-ttd",
+		name : "Test-Time Distillation for Continual Model Adaptation",
+		authors : new Array(authorList.Xiao, authorList.Jiazhen, authorList.Zhiming, authorList.Qinting, authorList.Fanding, authorList.Jingyan, authorList.Zhi),
+		conference : "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), Denver, CO, USA, June 3-7, 2026 (Findings) (<font color=\"red\">CCF-A</font>)",
+		year : 2026,
+		rep : 1,
+		topic: "Test Time Adaptation",
+		paperPDF : "https://arxiv.org/pdf/2506.02671",
+		projectLink : "https://github.com/walawalagoose/TTD",
+		paperAbstract: "<p>Deep neural networks often suffer performance degradation upon deployment due to distribution shifts. Continual Test-Time Adaptation (CTTA) aims to address this issue in an unsupervised manner. However, existing methods that rely on self-supervision are prone to an inherent self-referential feedback loop that amplifies initial prediction errors, leading to model drift. We revisit this limitation and propose Test-Time Distillation (TTD), which reframes adaptation as a distillation process guided by a frozen Vision-Language Model (VLM) as an external signal. While promising, we find that direct distillation is fraught with two pitfalls: (1) the Generalist Trap, where the VLM's broad but non-specialized knowledge leads to suboptimal performance on specific tasks and shifts; and (2) the Entropy Bias, where naive model fusion techniques based on entropy fail due to the disparate calibration of heterogeneous models. These pitfalls highlight the need to build a robust supervisory signal and leverage it to guide the target model toward stable adaptation. Hence, we present CoDiRe, a Continual Distillation and Rectification framework for TTD. CoDiRe first constructs a robust blended teacher by dynamically fusing the predictions of the VLM and the target model. Critically, it circumvents the Entropy Bias by leveraging Maximum Softmax Probability (MSP) as a more reliable confidence metric for weighting each model's expertise. Then it applies an Optimal Transport-based rectification to further align predictions with the blended teacher, enabling continuous and stable adaptation. Extensive experiments show that CoDiRe outperforms state-of-the-art baselines, exceeding CoTTA by 10.55% with only 48% of its time cost on ImageNet-C.</p>"
+	},
+	
+	{
 	    id : "icassp26-hquic",
 	    name : "High Quality Underwater Image Compression with Adaptive Color Correction",
 	    authors : new Array(authorList.YiminZhou, authorList.YichongXia, authorList.Sicheng, authorList.Bin, authorList.YaoweiLi, authorList.Jiawei, authorList.MingyaoHong, authorList.Zhi, authorList.Yaowei),
@@ -2829,4 +2842,158 @@ var magazineArticles = new Array (
         paperAbstract: "<p>With the proliferation of the Internet, various sensors including mobile phones and cameras, as well as social media, huge amount of multimedia data has been generated, forming multimedia big data. However, since multimedia data is unstructured with multi-modality in nature, and is of real-time and Quality of Experience (QoE) requirements, multimedia big data computing has not only created unprecedented opportunities but also imposed fundamental challenges to multimedia storage, processing, analysis, systems, etc. In this paper, we present the principal concept for multimedia big data computing, introduce what the scientific problems and fundamental challenges for multimedia media big data computing are, present methodologies and approaches for multimedia big data computing, in terms of multimedia big data computing lifecycle: data -> information -> knowledge -> decision. Finally, we introduce the research opportunities and directions for multimedia big data computing.</p>",
 		bibitem: "<p>@article{wenwu-mmmagzine15,<br />	Author = {Wenwu Zhu and Peng Cui and Zhi Wang and Gang Hua},<br />	Journal = {IEEE MultiMedia},<br />	Title = {Multimedia Big Data Computing},<br />	Year = {2015}}</p>",
     }
+);
+
+// Preprints not yet published; when one is accepted, move it to conferencePapers or journalPapers
+var preprints = new Array (
+	{
+		id : "arxiv26-mind2act",
+		name : "Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation",
+		authors : new Array(authorList.Yuzhi, authorList.JieWu, authorList.Fanding, authorList.Junchao, authorList.WeichenZhang, authorList.Ziyi, authorList.YangLi, authorList.ZhengweiXie, authorList.Zhimin, authorList.Zhen, authorList.Jiazhen, authorList.YuzhengZhang, authorList.YucheLiu, authorList.HongyiYang, authorList.ChenTang, authorList.ShixiangTang, authorList.HakanAktas, authorList.AdamWu, authorList.Duo, authorList.Kangye, authorList.Shuzhao, authorList.Huanan, authorList.Weijue, authorList.ChenxinLi, authorList.XinyuanWang, authorList.TianyiBai, authorList.Yinan, authorList.JiaweiWang, authorList.MingleiLi, authorList.HengYu, authorList.EhsanAdeli, authorList.MinchenLi, authorList.YongLuLi, authorList.CengizOztireli, authorList.HuazheXu, authorList.ChaoYu, authorList.Jing, authorList.Shanghang, authorList.WeitaoZhou, authorList.Wenwu, authorList.ChengChi, authorList.Jingyan, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2611.26444, November 2026",
+		year : 2026,
+		rep : 0,
+		topic : "Robotic Manipulation",
+		paperPDF : "https://arxiv.org/pdf/2611.26444",
+		projectLink : "https://mind2act-world.com/",
+		paperAbstract : "<p>Embodied intelligence aims to let robots perform complex physical tasks with human-like adaptability and reliability, which requires three complementary capabilities: history-based cognitive reasoning, precise and timely physical execution, and the composition of reasoning and execution through environmental feedback. Yet existing benchmarks either evaluate reasoning and execution within the same tasks or assess them separately without their composition, so they reveal little about whether a failure comes from reasoning, execution, or their composition. We introduce Mind2Act World, a diagnostic benchmark of 30 simulated manipulation tasks from five real-world application domains. Each task has three difficulty levels and two scene settings (Clean and Random), yielding 180 configurations. The tasks form three views: Mind tests decisions based on past observations, Act tests precise and timely execution, and Mind2Act combines both in closed-loop tasks where action outcomes guide later decisions. Comparing the three views shows whether a system lacks a capability or fails to compose capabilities it already has. A diagnosis harness further attributes the failed episodes of three representative systems to Mind, Act, or their composition and summarizes each system in a profile card. Our evaluation of multimodal agents, vision-language-action models (VLAs), and world-action models (WAMs) shows that competence in a single view does not carry over to Mind2Act tasks. Even the strongest agent succeeds in 52.7% of Mind and 39.0% of Act episodes but in only 12.0% of Mind2Act episodes. The strongest agent retains task state but struggles with sustained contact, whereas end-to-end policies execute practiced motions but retain little task state. These findings point to composing reasoning and execution through environmental feedback as the main open problem.</p>"
+	},
+
+	{
+		id : "arxiv26-seekvln",
+		name : "Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation",
+		authors : new Array(authorList.Zhimin, authorList.MeiyuanZhu, authorList.Duo, authorList.Linjia, authorList.YajunWang, authorList.YuanNi, authorList.XiaohangWang, authorList.TianluPan, authorList.Jingyan, authorList.Yaowei, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2609.37353, September 2026",
+		year : 2026,
+		rep : 0,
+		topic : "Vision-Language Navigation",
+		paperPDF : "https://arxiv.org/pdf/2609.37353",
+		projectLink : "https://zhiminwangss.github.io/seekvln-project/",
+		paperAbstract : "<p>Vision-Language Navigation (VLN) requires agents to continuously ground task progress from long-horizon instructions and partial egocentric observations. Existing VLM-based navigation agents typically reason only over available observations and may remain confident even when task-relevant evidence is missing. For example, an agent may confidently proceed forward and get lost even though the landmark indicating the next turn lies outside its current field of view. We term this failure mode Progress Myopia: the agent fails to recognize unreliable progress grounding and continues acting on insufficient evidence. To address it, we propose SeekVLN, an evidence-seeking framework that couples semantic progress reasoning with active acquisition of task-relevant observations. SeekVLN is trained in two stages: First, Future-guided Reverse Generation (FRG) uses future expert actions to augment offline expert trajectories with supplementary views and evidence annotations. Supervised fine-tuning on these trajectories establishes a prior for evidence seeking and progress reasoning without additional expert interaction. However, imitation alone does not reveal whether seeking improves subsequent navigation. We therefore introduce Counterfactual Contrastive Policy Optimization (C2PO) for reinforcement fine-tuning. By comparing each evidence-seeking branch with a counterfactual direct-navigation branch from the same state, C2PO uses a contrastive reward to assign credit to seeking decisions based on subsequent navigation benefit. Experiments on simulated benchmarks show that SeekVLN achieves state-of-the-art performance, improving success rate by 12.7% and 7.5% over the base model on R2R-CE and RxR-CE, respectively. Both simulated and real-world evaluations exhibit human-like evidence-seeking behaviors for more reliable progress grounding.</p>"
+	},
+
+	{
+		id : "arxiv26-evta0",
+		name : "Demonstration-Free Success-Probability Reward Learning for Generalist Robot Policies",
+		authors : new Array(authorList.Duo, authorList.HaifengWang, authorList.Rongwei, authorList.Jinghe, authorList.Tianyi, authorList.Zhimin, authorList.ChaoYu, authorList.ShuaiMa, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2609.33653, September 2026",
+		year : 2026,
+		rep : 0,
+		topic : "Robot Learning",
+		paperPDF : "https://arxiv.org/pdf/2609.33653",
+		projectLink : "https://duowuyms.github.io/evta0/",
+		paperAbstract : "<p>Reinforcement learning (RL) enables generalist robot policies to improve through trial-and-error interaction, yet its effectiveness is fundamentally constrained by sparse task rewards. Existing general-purpose reward models typically alleviate this issue by learning task progress from expert demonstrations, but introduce a distribution mismatch with the mixed-quality rollouts encountered during policy optimization, making their estimates unreliable on suboptimal and failed behaviors from which the policy must learn. In this work, we introduce a demonstration-free reward learning paradigm where dense reward feedback can be learned directly from sparse task outcomes and policy experience. We theoretically show that terminal task outcomes implicitly define dense success-probability feedback at intermediate timesteps, which can be recursively learned through bootstrapping. Based on this insight, we introduce eVTA<sub>0</sub>, which learns success probabilities from mixed-quality policy rollouts through temporal-difference-style bootstrapping, without expert demonstrations or intermediate annotations. We further introduce RL with Evolving Rewards (RLER), a closed-loop framework that adapts eVTA<sub>0</sub> using newly collected rollouts as the policy evolves. Experiments show that eVTA<sub>0</sub> provides more informative rewards than state-of-the-art reward models and achieves the best average policy performance across all LIBERO task suites under the same RL training budget, improving success rates by 5.4%-13.8% over the initial policy. In real-world manipulation, RLER further improves overall success rates by 20%-26%, with 35%-36% gains under out-of-distribution conditions. These results demonstrate the effectiveness of demonstration-free reward learning and adapting rewards as the policy evolves. Project webpage: https://duowuyms.github.io/evta0.</p>"
+	},
+
+	{
+		id : "arxiv26-geniworld",
+		name : "GeniWorld: A Generalizable Interactive World Model for Robotic Manipulation via Visual Actions",
+		authors : new Array(authorList.ChenghaoGu, authorList.HanyangYu, authorList.JingboZhang, authorList.HaitaoLin, authorList.WenyaoZhang, authorList.Jinghe, authorList.Hanglei, authorList.Shuzhao, authorList.Jingyan, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2608.06332, August 2026",
+		year : 2026,
+		rep : 0,
+		topic : "World Models",
+		paperPDF : "https://arxiv.org/pdf/2608.06332",
+		projectLink : "https://chenghaogu.github.io/GeniWorld/",
+		paperAbstract : "<p>Generalist robot policies exhibit strong capabilities, but their robustness in complex and unseen environments remains limited. Scaling robot learning and evaluation in diverse real-world environments remains costly and challenging. Action-conditioned world models offer a promising alternative, but they often suffer from limited action controllability and poor generalization to out-of-distribution (OOD) scenarios. To this end, we present GeniWorld, an interactive world model for robots that generalizes robustly across unseen scenarios. Building on pretrained video generative models, we use URDF-based rendering to transform numerical actions into visual action representations, enabling spatially grounded action control. By explicitly decoupling embodiment kinematics from environmental dynamics, our model mitigates scene overfitting and facilitates modeling of robot-environment interactions. To achieve closed-loop control, we construct an autoregressive video prediction model integrated with high-frequency robot kinematic control, enabling interaction with both robot policies and human teleoperators. In our experiments, even when trained solely on limited fixed-scene data, our model achieves superior in-domain performance and robust zero-shot generalization to highly randomized, unseen environments. For downstream applications, GeniWorld serves as a scalable policy evaluator that remains reliable under environmental perturbations. Furthermore, even with limited real-world demonstrations, GeniWorld generates diverse manipulation trajectories within the world model, improving downstream policy performance and robustness in complex environments.</p>"
+	},
+
+	{
+		id : "arxiv26-wisparse",
+		name : "WiSparse: Boosting LLM Inference Efficiency with Weight-Aware Mixed Activation Sparsity",
+		authors : new Array(authorList.LeiChen, authorList.Yuan, authorList.XiaoyuZhan, authorList.Zhi, authorList.Wenwu),
+		journal : "arXiv preprint arXiv:2602.14452, February 2026",
+		year : 2026,
+		rep : 0,
+		topic : "Efficient LLM Inference",
+		paperPDF : "https://arxiv.org/pdf/2602.14452",
+		paperAbstract : "<p>Large Language Models (LLMs) offer strong capabilities but incur high inference costs due to dense computation and memory access. Training-free activation sparsity is a promising approach for efficient LLM inference, yet existing methods often rely solely on activation information and uniform sparsity ratios. This overlooks the critical interplay with weights and inter-block sensitivity variation, leading to suboptimal performance. We identify two key phenomena in modern LLMs: 1) less significant activations may align with highly important weights, and 2) sparsity sensitivity varies non-monotonically across model blocks. We propose Weight-aware Mixed-Granularity Training-free Activation Sparsity (WiSparse), which leverages both activation and weight information for adaptive sparsity allocation. Specifically, we introduce a weight-aware mechanism integrating activation magnitudes with precomputed weight norms to accurately identify salient channels. This is combined with a mixed-granularity allocation scheme: a global budget is distributed across blocks via evolutionary search to protect sensitive regions, then refined within blocks to minimize reconstruction error. We improve sparse kernels and demonstrate effectiveness on three representative models. Notably, at 50% sparsity, WiSparse preserves 97% of Llama3.1's dense performance, surpassing the strongest baseline by 2.23 percentage points while achieving a 21.4% acceleration in end-to-end inference speed. Our research advances the limits of training-free approaches for efficient LLM inference, pushing the boundaries of achievable speedup without training.</p>"
+	},
+
+	{
+		id : "arxiv26-taptq",
+		name : "Tail-Aware Post-Training Quantization for 3D Geometry Models",
+		authors : new Array(authorList.Sicheng, authorList.ChenTang, authorList.Shuzhao, authorList.KeYang, authorList.Weixiang, authorList.Jiawei, authorList.Bin, authorList.Shutao, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2602.01741, February 2026",
+		year : 2026,
+		rep : 0,
+		topic : "Model Quantization",
+		paperPDF : "https://arxiv.org/pdf/2602.01741",
+		paperAbstract : "<p>The burgeoning complexity and scale of 3D geometry models pose significant challenges for deployment on resource-constrained platforms. While Post-Training Quantization (PTQ) enables efficient inference without retraining, conventional methods, primarily optimized for 2D Vision Transformers, fail to transfer effectively to 3D models due to intricate feature distributions and prohibitive calibration overhead. To address these challenges, we propose TAPTQ, a Tail-Aware Post-Training Quantization pipeline specifically engineered for 3D geometric learning. Our contribution is threefold: (1) To overcome the data-scale bottleneck in 3D datasets, we develop a progressive coarse-to-fine calibration construction strategy that constructs a highly compact subset to achieve both statistical purity and geometric representativeness. (2) We reformulate the quantization interval search as an optimization problem and introduce a ternary-search-based solver, reducing the computational complexity from O(N) to O(log N) for accelerated deployment. (3) To mitigate quantization error accumulation, we propose TRE-Guided Module-wise Compensation, which utilizes a Tail Relative Error (TRE) metric to adaptively identify and rectify distortions in modules sensitive to long-tailed activation outliers. Extensive experiments on the VGGT and Pi3 benchmarks demonstrate that TAPTQ consistently outperforms state-of-the-art PTQ methods in accuracy while significantly reducing calibration time. The code will be released soon.</p>"
+	},
+
+	{
+		id : "arxiv26-mobilegen",
+		name : "Learning with Challenges: Adaptive Difficulty-Aware Data Generation for Mobile GUI Agent Training",
+		authors : new Array(authorList.Linjia, authorList.Zhimin, authorList.Yongkang, authorList.Duo, authorList.Jinghe, authorList.Ming, authorList.Haopeng, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2601.22781, January 2026",
+		year : 2026,
+		rep : 0,
+		topic : "GUI Agents",
+		paperPDF : "https://arxiv.org/pdf/2601.22781",
+		projectLink : "https://xiaogou1234.github.io/papers/mobilegen/",
+		paperAbstract : "<p>Large-scale, high-quality interaction trajectories are essential for advancing mobile Graphical User Interface (GUI) agents. While existing methods typically rely on labor-intensive human demonstrations or automated model exploration to generate GUI trajectories, they lack fine-grained control over task difficulty. This fundamentally restricts learning effectiveness due to the mismatch between the training difficulty and the agent's capabilities. Inspired by how humans acquire skills through progressively challenging tasks, we propose MobileGen, a novel data generation framework that adaptively aligns training difficulty with the GUI agent's capability frontier. Specifically, MobileGen explicitly decouples task difficulty into structural (e.g., trajectory length) and semantic (e.g., task goal) dimensions. It then iteratively evaluates the agent on a curated prior dataset to construct a systematic profile of its capability frontier across these two dimensions. With this profile, the probability distribution of task difficulty is adaptively computed, from which the target difficulty for the next round of training can be sampled. Guided by the sampled difficulty, a multi-agent controllable generator is finally used to synthesize high-quality interaction trajectories along with corresponding task instructions. Extensive experiments show that MobileGen consistently outperforms existing data generation methods by improving the average performance of GUI agents by 1.57 times across multiple challenging benchmarks. This highlights the importance of capability-aligned data generation for effective mobile GUI agent training.</p>"
+	},
+
+	{
+		id : "arxiv25-trailblazer",
+		name : "Grounding Large Language Models as Generalizable Policies in Network Control",
+		authors : new Array(authorList.Duo, authorList.Linjia, authorList.Zhimin, authorList.Fangxin, authorList.WeiZhang, authorList.ChongboSun, authorList.XuefengTao, authorList.WeiYang, authorList.LeZhang, authorList.Wenwu, authorList.Peng, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2512.11839, December 2025",
+		year : 2025,
+		rep : 0,
+		topic : "Large Language Models for Networking",
+		paperPDF : "https://arxiv.org/pdf/2512.11839",
+		projectLink : "https://duowuyms.github.io/trailblazer/",
+		paperAbstract : "<p>Designing generalizable control policies that operate reliably under changing conditions is essential for robust network services in modern digital infrastructure. Yet network control remains dominated by specialized policies built from handcrafted rules or deep learning models, which struggle to generalize under real-world dynamics. Large language models (LLMs) offer a promising alternative because of their broad pretrained knowledge and emergent generalization abilities, but their practical adoption in network control is hindered by non-textual observations, constrained action spaces, complex optimization knowledge, and strict real-time requirements. Therefore, we introduce Trailblazer, a systematic framework that combines domain alignment to adapt LLMs for network control with adaptive policy collaboration to reduce inference overhead. Simulations across two heterogeneous network control tasks, adaptive bitrate streaming and cluster job scheduling, show that Trailblazer improves performance over conventional policies by 6.5%-36.6% and 3.5%-41.3%, respectively. Moreover, in a large-scale online A/B test of congestion control on Douyin, Trailblazer outperforms a highly optimized industrial policy, corresponding to a projected reduction of approximately 3,145 hours of platform-wide video stall time per day. Further analysis reveals that effective LLM-based control can be achieved by properly aligning compact LLMs and only invoking them for complex conditions, rather than model scaling or extensive invocation. Together, our results establish an LLM-driven paradigm for designing generalizable network policies and offer practical insights into grounding foundation models for real-world network control.</p>"
+	},
+
+	{
+		id : "arxiv25-cobelworld",
+		name : "Collaborative Belief Reasoning with LLMs for Efficient Multi-Agent Collaboration",
+		authors : new Array(authorList.Zhimin, authorList.Duo, authorList.ShaokangHe, authorList.Jinghe, authorList.Linjia, authorList.JingYu, authorList.KaiZhu, authorList.Jiawei, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2509.21981, September 2025",
+		year : 2025,
+		rep : 0,
+		topic : "Multi-Agent Collaboration",
+		paperPDF : "https://arxiv.org/pdf/2509.21981",
+		paperAbstract : "<p>Effective real-world multi-agent collaboration requires not only accurate planning but also the ability to reason about collaborators' intents--a crucial capability for avoiding miscoordination and redundant communication under partial observable environments. Due to their strong planning and reasoning capabilities, large language models (LLMs) have emerged as promising autonomous agents for collaborative task solving. However, existing collaboration frameworks for LLMs overlook their reasoning potential for dynamic intent inference, and thus produce inconsistent plans and redundant communication, reducing collaboration efficiency. To bridge this gap, we propose CoBel-World, a novel framework that equips LLM agents with a Collaborative Belief World--an internal representation jointly modeling the physical environment and collaborators' mental states. CoBel-World enables agents to parse external open-world knowledge into structured beliefs via a symbolic belief representation module, and perform zero-shot Bayesian-style belief updates through LLM reasoning. This allows agents to proactively detect potential miscoordination (e.g., conflicting plans) and communicate adaptively. Evaluated on challenging embodied benchmarks (i.e., TDW-MAT and C-WAH), CoBel-World significantly reduces communication costs by 64-79% and improves task completion efficiency by 4-28% compared to the strongest baseline. Our results show that explicit, intent-aware belief modeling is essential for efficient and human-like collaboration in LLM-based multi-agent systems.</p>"
+	},
+
+	{
+		id : "arxiv25-vggtdp",
+		name : "VGGT-DP: Generalizable Robot Control via Vision Foundation Models",
+		authors : new Array(authorList.Shijia, authorList.YijunLiu, authorList.YinxinZhang, authorList.Shuzhao, authorList.Weixiang, authorList.MingcaiZhou, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2509.18778, September 2025",
+		year : 2025,
+		rep : 0,
+		topic : "Robot Learning",
+		paperPDF : "https://arxiv.org/pdf/2509.18778",
+		paperAbstract : "<p>Visual imitation learning frameworks allow robots to learn manipulation skills from expert demonstrations. While existing approaches mainly focus on policy design, they often neglect the structure and capacity of visual encoders, limiting spatial understanding and generalization. Inspired by biological vision systems, which rely on both visual and proprioceptive cues for robust control, we propose VGGT-DP, a visuomotor policy framework that integrates geometric priors from a pretrained 3D perception model with proprioceptive feedback. We adopt the Visual Geometry Grounded Transformer (VGGT) as the visual encoder and introduce a proprioception-guided visual learning strategy to align perception with internal robot states, improving spatial grounding and closed-loop control. To reduce inference latency, we design a frame-wise token reuse (FTR) mechanism that reuses cached VGGT aggregator tokens from overlapping observation frames and computes features only for the latest frame, substantially reducing redundant visual encoding. We further apply random token pruning to enhance policy robustness and reduce overfitting. Experiments on challenging MetaWorld tasks show that VGGT-DP significantly outperforms strong baselines such as DP and DP3, particularly in precision-critical and long-horizon scenarios.</p>"
+	},
+
+	{
+		id : "arxiv25-spatialpolicy",
+		name : "Spatial Policy: Guiding Visuomotor Robotic Manipulation with Spatial-Aware Modeling and Reasoning",
+		authors : new Array(authorList.YijunLiu, authorList.YuweiLiu, authorList.Yuan, authorList.JiehengZhang, authorList.YuweiZhou, authorList.Ye, authorList.Jiacheng, authorList.Kangye, authorList.Shijia, authorList.Zhi, authorList.Wenwu),
+		journal : "arXiv preprint arXiv:2508.15874, August 2025",
+		year : 2025,
+		rep : 0,
+		topic : "Robotic Manipulation",
+		paperPDF : "https://arxiv.org/pdf/2508.15874",
+		projectLink : "https://plantpotatoonmoon.github.io/SpatialPolicy/",
+		paperAbstract : "<p>Vision-centric hierarchical embodied models have demonstrated strong potential. However, existing methods lack spatial awareness capabilities, limiting their effectiveness in bridging visual plans to actionable control in complex environments. To address this problem, we propose Spatial Policy (SP), a unified spatial-aware visuomotor robotic manipulation framework via explicit spatial modeling and reasoning. Specifically, we first design a spatial-conditioned embodied video generation module to model spatially guided predictions through the spatial plan table. Then, we propose a flow-based action prediction module to infer executable actions with coordination. Finally, we propose a spatial reasoning feedback policy to refine the spatial plan table via dual-stage replanning. Extensive experiments show that SP substantially outperforms state-of-the-art baselines, achieving over 33% improvement on Meta-World and over 25% improvement on iTHOR, demonstrating strong effectiveness across 23 embodied control tasks. We additionally evaluate SP in real-world robotic experiments to verify its practical viability. SP enhances the practicality of embodied models for robotic control applications. Code and checkpoints are maintained at https://plantpotatoonmoon.github.io/SpatialPolicy/.</p>"
+	},
+
+	{
+		id : "arxiv25-sdgs",
+		name : "SD-GS: Structured Deformable 3D Gaussians for Efficient Dynamic Scene Reconstruction",
+		authors : new Array(authorList.WeiYao, authorList.Shuzhao, authorList.Letian, authorList.Weixiang, authorList.ZhixinLai, authorList.Shiqi, authorList.KeZhang, authorList.Zhi),
+		journal : "arXiv preprint arXiv:2507.07465, July 2025",
+		year : 2025,
+		rep : 0,
+		topic : "3D Gaussian Splatting",
+		paperPDF : "https://arxiv.org/pdf/2507.07465",
+		paperAbstract : "<p>Current 4D Gaussian frameworks for dynamic scene reconstruction deliver impressive visual fidelity and rendering speed, however, the inherent trade-off between storage costs and the ability to characterize complex physical motions significantly limits the practical application of these methods. To tackle these problems, we propose SD-GS, a compact and efficient dynamic Gaussian splatting framework for complex dynamic scene reconstruction, featuring two key contributions. First, we introduce a deformable anchor grid, a hierarchical and memory-efficient scene representation where each anchor point derives multiple 3D Gaussians in its local spatiotemporal region and serves as the geometric backbone of the 3D scene. Second, to enhance modeling capability for complex motions, we present a deformation-aware densification strategy that adaptively grows anchors in under-reconstructed high-dynamic regions while reducing redundancy in static areas, achieving superior visual quality with fewer anchors. Experimental results demonstrate that, compared to state-of-the-art methods, SD-GS achieves an average of 60% reduction in model size and an average of 100% improvement in FPS, significantly enhancing computational efficiency while maintaining or even surpassing visual quality.</p>"
+	}
 );
