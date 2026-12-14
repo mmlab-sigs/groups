@@ -2054,6 +2054,18 @@ var journalPapers = new Array (
 	//  "Multi-Beholder: Biomarker Prediction for Low-Grade Glioma with Multiple Instance Learning and One-Class Classification" (Digital Object Identifier or DOI: 10.1109/TCBBIO.2026.3686279).
 	
 	{
+	  id : "tmc26-fedhlora",
+	  name : "Adaptive Heterogeneous Model Scheduling for Federated LoRA Fine-Tuning",
+	  authors : new Array(authorList.Bowen, authorList.Jingyan, authorList.Rongwei, authorList.YixiLin, authorList.WeiZhang, authorList.WeiYang, authorList.Fangxin, authorList.Zhi),
+	  journal : "IEEE Transactions on Mobile Computing (TMC), vol. 25, no. 11, pp. 20900-20916, November 2026 (<font color=\"red\">CCF-A, JCR-Q1</font>)",
+	  year : 2026,
+	  rep : 1,
+	  topic: "Distributed Machine Learning",
+	  paperPDF : "https://ieeexplore.ieee.org/document/11614682",
+	  paperAbstract: "<p>Federated fine-tuning combines the capabilities of pre-trained models with personalized data on mobile devices. However, deploying pre-trained models imposes high memory and communication burdens on resource-limited devices. Although Low-Rank Adaptation (LoRA) reduces these burdens, existing approaches overlook the inherent heterogeneity of mobile devices. Spatial heterogeneity (uneven device capabilities) causes delays when fast devices wait for slow counterparts. Temporal heterogeneity (on-device resource dynamics) includes network fluctuations, resulting in bandwidth drops that lead to system-wide bottlenecks. Our insight reveals that LoRA rank (inner dimension of LoRA matrices) acts as a controllable variable to balance model accuracy and time efficiency. Spatial and temporal heterogeneity can be mitigated by adaptively scheduling LoRA ranks based on device and network conditions. Based on this insight, we propose <b>FedHLoRA</b>: Federated Heterogeneous LoRA Fine-Tuning. By establishing the correlation between time and rank, FedHLoRA tackles dual heterogeneity through real-time rank allocation to minimize synchronization delays. Furthermore, it employs layer-wise aggregation to minimize server-side latency. Experiments confirm that FedHLoRA reduces time costs by 58% (ResNet) and 9% (DistilBERT) versus baselines while reaching identical accuracy. To the best of our knowledge, FedHLoRA is the first method to dynamically adapt LoRA ranks based on heterogeneous user resources in federated fine-tuning.</p>"
+	},
+	
+	{
 	  id : "jsac26-decosgd",
 	  name : "Taming Latency and Bandwidth: A Theoretical Framework and Adaptive Algorithm for Communication-Constrained Training",
 	  authors : new Array(authorList.Rongwei, authorList.Chunyang, authorList.Jingyan, authorList.Xingguang, authorList.Zhi),

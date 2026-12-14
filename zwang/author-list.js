@@ -1,4 +1,14 @@
 var authorList = {
+    YixiLin : {
+        name : "Yixi Lin",
+        web : "#"
+    },
+
+    WeiYang : {
+        name : "Wei Yang",
+        web : "#"
+    },
+
     Zhi : {
         name : "Zhi Wang",
         web : "https://mmlab-sigs.github.io/groups/zwang/"
