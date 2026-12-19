@@ -10,12 +10,16 @@ const { person } = Astro.props;
 {person.url ? (
   <a
     class="member-name"
+    data-zh={person.url === '/groups/zwang/' ? '王智副教授' : undefined}
     href={person.url}
     target="_blank"
     rel="noopener noreferrer"
   >
     {person.name}
-    <span class="sr-only"> (personal website)</span>
+    <span class="sr-only" data-zh="（个人主页）">
+      {' '}
+      (personal website)
+    </span>
   </a>
 ) : (
   <span class="member-name">{person.name}</span>

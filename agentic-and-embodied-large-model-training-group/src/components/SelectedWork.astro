@@ -1,71 +1,278 @@
 ---
-import { selectedWork } from '../data/selected-work';
+import * as zh from '../data/zh';
+import VenueLabel from './VenueLabel.astro';
+import { publications } from '../data/publications';
+import { paperFigures } from '../data/selected-work';
 import { url } from '../lib/urls';
+
+const featured = ['igen', 'mobilegen', 'deco-sgd'];
+const papers = [
+  ...featured.flatMap((id) => publications.filter((p) => p.id === id)),
+  ...publications.filter((p) => !featured.includes(p.id)),
+];
+const captions: Record<string, string> = {
+  igen: 'Generating robot training data from open-world images',
+  mobilegen: 'Matching task difficulty to mobile GUI agents’ skills',
+  'deco-sgd': 'Training across datacenters with limited bandwidth',
+  geomind: 'Testing spatial reasoning in robotic manipulation',
+  seekvln: 'Seeking evidence before moving in vision-language navigation',
+  evta0: 'Learning robot rewards without human demonstrations',
+  trailblazer: 'Adapting language models to network control tasks',
+  'cobel-world': 'Sharing beliefs for more efficient agent collaboration',
+  'catp-llm': 'Planning tool use with execution costs in mind',
+  'decentralized-survey': 'A survey of decentralized language model training',
+  netllm: 'Using language models to make networking decisions',
+};
 ---
 
-<selected-work
-  id="work"
-  class="selected-work"
-  aria-label="Research work"
-  role="region"
->
-  <div
-    class="work-viewport page-gutter"
-    role="group"
-    aria-label="Research work carousel"
-    aria-roledescription="carousel"
-  >
-    <div class="work-track">
-      {selectedWork.map((work, index) => (
-        <article
-          class="work-card"
-          data-name={work.name}
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`${index + 1} of ${selectedWork.length}: ${work.name}`}
+<section id="work" class="paper-shelf" aria-labelledby="work-heading">
+  <div class="shelf-heading page-gutter">
+    <h2 class="section-title" id="work-heading" data-zh="精选论文">
+      Selected publications
+    </h2>
+    <div class="shelf-actions">
+      <a data-zh="全部论文" href={url('publications/')}>
+        All publications <span aria-hidden="true">↗</span>
+      </a>
+      <div class="shelf-controls" hidden>
+        <button
+          type="button"
+          data-zh-label="上一篇论文"
+          aria-label="Previous publication"
+          aria-controls="paper-strip"
+          data-step="-1"
         >
-          <a
-            href={work.href || url(`publications/#${work.id}`)}
-            target={work.href ? '_blank' : undefined}
-            rel={work.href ? 'noopener noreferrer' : undefined}
-            draggable="false"
-          >
-            <div
-              class:list={['work-media', { 'work-media-text': !work.image }]}
-            >
-              {work.image ? (
-                <img
-                  src={url(work.image)}
-                  alt={work.alt}
-                  width="410"
-                  height="280"
-                  loading={index < 2 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  draggable="false"
-                />
-              ) : (
-                <div class="work-text-cover">
-                  <span>{work.name}</span>
-                  <p>{work.title.replace(`${work.name}: `, '')}</p>
-                </div>
-              )}
-            </div>
-            <div class="work-copy">
-              <div class="work-title">
-                <h3>{work.name}</h3>
-                <span>
-                  {work.label} <span aria-hidden="true">↗</span>
-                </span>
-              </div>
-              <p>{work.caption}</p>
-            </div>
-          </a>
-        </article>
-      ))}
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 1H5v3H2v3H0v2h2v3h3v3h3v-3H6V9h10V7H6V4h2z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label="Pause automatic scrolling"
+          aria-controls="paper-strip"
+          data-toggle
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path class="pause" d="M3 2h4v12H3zM9 2h4v12H9z" />
+            <path class="play" d="M3 1h3v2h3v2h3v2h2v2h-2v2H9v2H6v2H3z" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-zh-label="下一篇论文"
+          aria-label="Next publication"
+          aria-controls="paper-strip"
+          data-step="1"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              transform="translate(16 0) scale(-1 1)"
+              d="M8 1H5v3H2v3H0v2h2v3h3v3h3v-3H6V9h10V7H6V4h2z"
+            />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
-</selected-work>
-
+  <ul id="paper-strip" class="page-gutter" aria-labelledby="work-heading">
+    {papers.map((paper) => (
+      <li data-area={paper.topic}>
+        <a
+          class="paper-window"
+          href={url(`publications/#${paper.id}`)}
+          aria-label={
+            paper.title.startsWith(paper.name)
+              ? paper.title
+              : `${paper.name} — ${paper.title}`
+          }
+        >
+          <div class="window-bar">
+            <h3>{paper.name}</h3>
+            <VenueLabel paper={paper} />
+          </div>
+          {paperFigures[paper.id] && (
+            <img
+              src={url(paperFigures[paper.id].image)}
+              alt={paperFigures[paper.id].alt}
+              data-zh-alt={paper.name + ' 论文配图'}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <div class="window-caption">
+            <p data-zh={zh.summaries[paper.id]}>
+              {captions[paper.id] ?? paper.summary}
+            </p>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 1h11v11h-2V5h-2v2H9v2H7v2H5v2H3v2H1v-2h2v-2h2V9h2V7h2V5h2V3H4z" />
+            </svg>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
 <script>
   import '../scripts/selected-work';
 </script>
+<style>
+  .paper-shelf {
+    padding-block: clamp(36px, 4vw, 72px);
+    background: var(--paper);
+  }
+  .shelf-heading,
+  .shelf-actions,
+  .shelf-controls,
+  .window-bar,
+  .window-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .shelf-heading,
+  .window-bar,
+  .window-caption {
+    justify-content: space-between;
+  }
+  .shelf-heading {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: clamp(12px, 1.5vw, 24px);
+  }
+  .shelf-actions {
+    gap: 24px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .shelf-actions a {
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .shelf-actions a:hover {
+    text-decoration: underline;
+  }
+  .shelf-controls {
+    gap: 8px;
+  }
+  .shelf-controls button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px var(--ink);
+    background: white;
+    padding: 0;
+  }
+  .shelf-controls [data-toggle] {
+    background: #d2ff80;
+  }
+  .shelf-controls button:hover {
+    background: #abe9ff;
+  }
+  .shelf-controls button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  [data-toggle]:not([data-paused]) .play,
+  [data-paused] .pause {
+    display: none;
+  }
+  svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    shape-rendering: crispEdges;
+  }
+  #paper-strip {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    gap: clamp(18px, 2vw, 32px);
+    padding-block: 12px 18px;
+    list-style: none;
+    scroll-padding-inline: var(--gutter);
+  }
+  #paper-strip.enhanced {
+    scrollbar-width: none;
+  }
+  #paper-strip.enhanced::-webkit-scrollbar {
+    display: none;
+  }
+  li {
+    flex: 0 0 min(82vw, clamp(320px, 29vw, 462px));
+    min-width: 0;
+    --tab: #c6b8ff;
+  }
+  [data-area='embodied'] {
+    --tab: #9deaff;
+  }
+  [data-area='agents'] {
+    --tab: #ffbce9;
+  }
+  [data-area='training'] {
+    --tab: #d2ff94;
+  }
+  .paper-window {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px var(--ink);
+    text-decoration: none;
+    color: var(--ink);
+    transition:
+      transform 150ms,
+      box-shadow 150ms;
+  }
+  .paper-window:is(:hover, :focus-visible) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px var(--ink);
+  }
+  .window-bar {
+    background: var(--tab);
+    border-bottom: 2px solid var(--ink);
+    padding: 10px 14px;
+    text-align: right;
+  }
+  h3 {
+    text-align: left;
+    font: 400 clamp(28px, 2.2vw, 32px)/0.95 var(--font-pixel);
+  }
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    padding: 14px;
+    margin-block: auto;
+  }
+  .window-caption {
+    border-top: 1px solid var(--ink);
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 500;
+    text-wrap: pretty;
+    min-height: 72px;
+  }
+  .paper-window:is(:hover, :focus-visible) .window-caption {
+    color: var(--accent);
+  }
+  @media (max-width: 700px) {
+    .shelf-actions {
+      width: 100%;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .shelf-controls button {
+      width: 38px;
+      height: 38px;
+    }
+    .window-caption {
+      font-size: 14px;
+    }
+  }
+</style>

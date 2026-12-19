@@ -1,4 +1,5 @@
 ---
+import * as zh from '../data/zh';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PublicationRow from '../components/PublicationRow.astro';
@@ -14,33 +15,54 @@ const years = [...new Set(publications.map((p) => p.year))].sort(
     description="Our work on agents, embodied learning, large-model decision-making, and distributed training."
   />
   <div class="page-gutter publication-archive">
-    <form class="publication-filters" aria-label="Filter publications" hidden>
+    <form
+      class="publication-filters"
+      data-zh-label="筛选论文"
+      aria-label="Filter publications"
+      hidden
+    >
       <div>
-        <label for="topic">Research area</label>
+        <label for="topic" data-zh="研究方向">
+          Research area
+        </label>
         <select id="topic" name="topic">
-          <option value="all">All research areas</option>
+          <option value="all" data-zh="全部方向">
+            All research areas
+          </option>
           {Object.entries(topics).map(([key, label]) => (
-            <option value={key}>{label}</option>
+            <option
+              value={key}
+              data-zh={zh.topics[key as keyof typeof zh.topics]}
+            >
+              {label}
+            </option>
           ))}
         </select>
       </div>
       <div>
-        <label for="year">Year</label>
+        <label for="year" data-zh="年份">
+          Year
+        </label>
         <select id="year" name="year">
-          <option value="all">All years</option>
+          <option value="all" data-zh="全部年份">
+            All years
+          </option>
           {years.map((year) => (
             <option value={year}>{year}</option>
           ))}
         </select>
       </div>
-      <button class="filter-reset" type="reset">
+      <button class="filter-reset" data-zh="重置筛选" type="reset">
         Reset filters
       </button>
       <p class="results-count" role="status" aria-live="polite">
         {publications.length} publications
       </p>
     </form>
-    <p class="publication-note">
+    <p
+      class="publication-note"
+      data-zh="* 表示共同贡献。预印本与已录用论文分开标注。"
+    >
       * Equal contribution. Preprints are listed separately from accepted venue
       labels.
     </p>
@@ -59,14 +81,66 @@ const years = [...new Set(publications.map((p) => p.year))].sort(
       ))}
     </div>
     <div class="no-results" hidden>
-      <h2>No publications match these filters.</h2>
-      <p>Choose another year or research area, or reset the filters.</p>
-      <button class="text-link" type="button" data-reset-filters>
+      <h2 data-zh="没有符合条件的论文">No publications match these filters.</h2>
+      <p data-zh="请更换年份或研究方向，或重置筛选条件。">
+        Choose another year or research area, or reset the filters.
+      </p>
+      <button
+        class="text-link"
+        type="button"
+        data-reset-filters
+        data-zh="重置筛选"
+      >
         Reset filters <span aria-hidden="true">↗</span>
       </button>
     </div>
   </div>
+  <dialog
+    class="figure-viewer"
+    data-zh-label="论文配图"
+    aria-label="Publication figure"
+  >
+    <form method="dialog">
+      <button autofocus data-zh="关闭 ×">
+        Close ×
+      </button>
+    </form>
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      data-zh-label="打开原图"
+      aria-label="Open full resolution figure"
+    >
+      <img alt="" />
+    </a>
+  </dialog>
   <script>
+    const viewer = document.querySelector<HTMLDialogElement>('.figure-viewer');
+    if (viewer?.showModal) {
+      document
+        .querySelectorAll<HTMLAnchorElement>('.publication-image')
+        .forEach((link) => {
+          link.addEventListener('click', (event) => {
+            if (
+              event.ctrlKey ||
+              event.metaKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            event.preventDefault();
+            const picture = viewer.querySelector('img')!;
+            picture.src = link.href;
+            picture.alt = link.querySelector('img')!.alt;
+            viewer.querySelector('a')!.href = link.href;
+            viewer.showModal();
+          });
+        });
+      viewer.addEventListener('click', (event) => {
+        if (event.target === viewer) viewer.close();
+      });
+    }
+
     // Abstract buttons sit in the link row; without JavaScript the abstracts
     // simply stay visible.
     document
@@ -112,7 +186,10 @@ const years = [...new Set(publications.map((p) => p.year))].sort(
             '[data-publication]:not([hidden])',
           );
         });
-        count.textContent = `${total} ${total === 1 ? 'publication' : 'publications'}`;
+        count.textContent =
+          document.documentElement.lang === 'zh-CN'
+            ? `共 ${total} 篇论文`
+            : `${total} ${total === 1 ? 'publication' : 'publications'}`;
         empty.hidden = total !== 0;
         if (persist) {
           const state = new URL(window.location.href);
@@ -140,6 +217,7 @@ const years = [...new Set(publications.map((p) => p.year))].sort(
         year.value = 'all';
         apply(true);
       }
+      document.addEventListener('site-language', () => apply());
       form.hidden = false;
       form.addEventListener('submit', (event) => event.preventDefault());
       form.addEventListener('change', () => apply(true));

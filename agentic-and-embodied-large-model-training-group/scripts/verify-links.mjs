@@ -33,6 +33,13 @@ for (const file of pages) {
     const value = match[1].replaceAll('&amp;', '&');
     if (/^(?:https?:|mailto:|data:)/.test(value)) continue;
     const target = new URL(value, `https://group.invalid${currentPath}`);
+    // The advisor's homepage is published by the parent Jekyll site.
+    if (value === '/groups/zwang/' || value === '/groups/zwang/index-zh.html') {
+      const page = value.endsWith('/') ? 'index.html' : 'index-zh.html';
+      await stat(new URL(`../../zwang/${page}`, import.meta.url));
+      checked++;
+      continue;
+    }
     if (!target.pathname.startsWith(base)) {
       failures.push(`${file}: escapes base ${value}`);
       continue;
