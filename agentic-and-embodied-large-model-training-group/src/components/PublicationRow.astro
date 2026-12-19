@@ -1,4 +1,6 @@
 ---
+import * as zh from '../data/zh';
+import VenueLabel from './VenueLabel.astro';
 import type { Publication } from '../data/publications';
 import abstracts from '../data/abstracts.json';
 import { topics } from '../data/publications';
@@ -10,8 +12,6 @@ interface Props {
 const { publication: p } = Astro.props;
 const abstract = p.abstract || abstracts[p.id as keyof typeof abstracts];
 const figure = paperFigures[p.id];
-// Venue line in the academic idiom: always ends with the year.
-const venue = /\b\d{4}\b/.test(p.venue) ? p.venue : `${p.venue}, ${p.year}`;
 ---
 
 <article
@@ -24,12 +24,18 @@ const venue = /\b\d{4}\b/.test(p.venue) ? p.venue : `${p.venue}, ${p.year}`;
   {figure ? (
     <a
       class="publication-image"
-      href={p.links[0]?.href}
+      data-zh-label={`放大 ${p.name} 论文配图`}
+      href={url(figure.image)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`View ${p.name} paper`}
+      aria-label={`Enlarge ${p.name} figure`}
     >
-      <img src={url(figure.image)} alt={figure.alt} loading="lazy" />
+      <img
+        src={url(figure.image)}
+        alt={figure.alt}
+        data-zh-alt={p.name + ' 论文配图'}
+        loading="lazy"
+      />
     </a>
   ) : (
     <div class="publication-monogram" aria-hidden="true">
@@ -37,17 +43,28 @@ const venue = /\b\d{4}\b/.test(p.venue) ? p.venue : `${p.venue}, ${p.year}`;
     </div>
   )}
   <div class="publication-content">
-    <h3>{p.title}</h3>
-    <p class="authors">{p.authors}</p>
     <p class="publication-venue">
-      <em>{venue}</em>
-      <span>{topics[p.topic]}</span>
+      <VenueLabel paper={p} />
+      <span data-zh={zh.topics[p.topic]}>{topics[p.topic]}</span>
     </p>
-    <p class="publication-summary">{p.summary}</p>
+    <h3 lang="en">
+      <a href={p.links[0]?.href} target="_blank" rel="noopener noreferrer">
+        {p.title}
+      </a>
+    </h3>
+    <p class="authors">{p.authors}</p>
+    <p class="publication-summary" data-zh={zh.summaries[p.id]}>
+      {p.summary}
+    </p>
     {(p.links.length > 0 || abstract) && (
       <div class="publication-links">
         {p.links.map((link) => (
-          <a href={link.href} target="_blank" rel="noopener noreferrer">
+          <a
+            data-zh={zh.resources[link.label]}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {link.label}
             <span class="sr-only">: {p.name}</span>
           </a>
@@ -55,6 +72,7 @@ const venue = /\b\d{4}\b/.test(p.venue) ? p.venue : `${p.venue}, ${p.year}`;
         {abstract && (
           <button
             class="abstract-toggle"
+            data-zh="英文摘要"
             type="button"
             aria-expanded="false"
             aria-controls={`${p.id}-abstract`}
@@ -66,7 +84,7 @@ const venue = /\b\d{4}\b/.test(p.venue) ? p.venue : `${p.venue}, ${p.year}`;
     )}
     {abstract && (
       <div class="abstract" id={`${p.id}-abstract`}>
-        <p>{abstract}</p>
+        <p lang="en">{abstract}</p>
       </div>
     )}
   </div>

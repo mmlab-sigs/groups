@@ -1,7 +1,7 @@
 export const site = {
   name: "Agentic and Embodied Large Model Training",
   affiliation: "Tsinghua Shenzhen International Graduate School",
-  shortName: "MMLab @ SIGS",
+  shortName: "mmlab@SIGS",
   advisor: {
     name: "Prof. Zhi Wang",
     url: "/groups/zwang/",
@@ -36,6 +36,7 @@ export const contacts = [
 export interface Person {
   name: string;
   url?: string;
+  graduated?: boolean;
 }
 export const team: {
   id: string;
@@ -71,9 +72,9 @@ export const team: {
         url: "https://scholar.google.com/citations?user=uZcizG0AAAAJ&hl=en",
       },
       { name: "Jiajun Luo", url: "https://cobalt-27.github.io/" },
-      { name: "Jiajun Song" },
+      { name: "Jiajun Song", graduated: true },
       { name: "Jinghe Wang" },
-      { name: "Le Sun" },
+      { name: "Le Sun", graduated: true },
       {
         name: "Linjia Kang",
         url: "https://xiaogou1234.github.io/",

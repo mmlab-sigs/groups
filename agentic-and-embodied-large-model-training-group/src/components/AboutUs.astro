@@ -1,56 +1,389 @@
 ---
+import * as zh from '../data/zh';
 import { site } from '../data/site';
 import { url } from '../lib/urls';
+import campus from '../assets/pixel-campus.svg';
 ---
 
 <section
   class="about-intro page-gutter"
   id="about"
-  aria-labelledby="about-title"
+  aria-label="About us"
+  data-zh-label="关于我们"
 >
-  <h2 id="about-title" class="section-title">
-    About us
-  </h2>
-  <div class="about-grid">
-    <div class="about-content">
-      <p class="about-copy">
-        We are a research group at <strong>MMLab@SIGS</strong>,{' '}
-        {site.affiliation}, advised by{' '}
-        <a href={site.advisor.url} target="_blank" rel="noopener noreferrer">
-          {site.advisor.name}
-        </a>
-        .
-      </p>
-      <p class="about-copy">
-        We study how large models reason, plan, and act beyond pretraining:
-        using tools, interacting with the physical world, and learning through
-        efficient training systems.
-      </p>
-      <p class="about-copy">
-        Our work spans <a href={url('#agents')}>AI agents</a> for tool use, GUI
-        interaction, and collaboration;{' '}
-        <a href={url('#embodied')}>embodied intelligence</a> connecting vision,
-        language, and action; and{' '}
-        <a href={url('#training')}>distributed large-model training</a> across
-        heterogeneous clusters and datacenters. We aim to build agents that
-        learn and adapt as tasks and environments change.
-      </p>
-      <a class="about-team-link" href={url('team/')}>
-        Meet the team <span aria-hidden="true">›</span>
+  <div class="about-content">
+    <p class="about-label" data-zh="关于我们">
+      <svg
+        width="30"
+        height="24"
+        viewBox="0 0 15 12"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M6 0h3v2H8v1h4v1h1v2h2v3h-2v2h-1v1H3v-1H2V9H0V6h2V4h1V3h4V2H6z" />
+        <path fill="white" d="M4 5h2v3H4zm5 0h2v3H9zM6 9h3v1H6z" />
+      </svg>
+      About us
+    </p>
+    <h1 id="group-title" data-zh="智能体与具身">
+      Agentic and Embodied{' '}
+      <span data-zh="大模型训练小组">Large Model Training Group</span>
+    </h1>
+    <p class="about-copy english">
+      We are a research group at <strong>{site.shortName}</strong>,{' '}
+      {site.affiliation}, advised by{' '}
+      <a
+        class="advisor"
+        href={site.advisor.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {site.advisor.name}
+      </a>
+      .
+    </p>
+    <p class="about-copy english">
+      We study how large models reason, plan, and act beyond pretraining. Our{' '}
+      <a class="agents" href="#agents">
+        AI agents
+      </a>{' '}
+      use tools, navigate interfaces, and collaborate. Our work in{' '}
+      <a class="embodied" href="#embodied">
+        embodied intelligence
+      </a>{' '}
+      connects vision, language, and action. We develop{' '}
+      <a class="training" href="#training">
+        distributed large-model training
+      </a>{' '}
+      systems that scale across heterogeneous clusters and datacenters.
+    </p>
+    <p class="about-copy english">
+      Our goal is to build agents that learn and adapt as tasks and environments
+      change.
+    </p>
+    <p class="about-copy chinese">
+      我们是{zh.affiliation} <strong>{site.shortName}</strong> 的研究小组，由
+      <a
+        class="advisor"
+        href="/groups/zwang/index-zh.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        王智副教授
+      </a>
+      指导。
+    </p>
+    <p class="about-copy chinese">
+      我们研究如何让大模型在预训练之后学会推理、规划和行动。我们让
+      <a class="agents" href="#agents">
+        智能体
+      </a>
+      使用工具、操作图形界面并相互协作，通过
+      <a class="embodied" href="#embodied">
+        具身智能
+      </a>
+      将视觉、语言与动作联系起来，并开发跨异构集群和数据中心的
+      <a class="training" href="#training">
+        分布式大模型训练
+      </a>
+      系统。
+    </p>
+    <p class="about-copy chinese">
+      我们的目标是让智能体在任务和环境不断变化时持续学习，灵活适应。
+    </p>
+    <div class="about-actions">
+      <a class="pixel-button primary" data-zh="认识团队" href={url('team/')}>
+        Meet the team
+        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M6 1h2v2h2v2h2v1h2v2h-2v1h-2v2H8v2H6v-2h2V9h2V8H0V6h10V5H8V3H6z"
+          />
+        </svg>
+      </a>
+      <a class="pixel-button" data-zh="精选论文" href="#work">
+        Selected publications
+        <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M6 0h2v10h1V8h2V6h2v2h-2v2H9v2H8v2H6v-2H5v-2H3V8H1V6h2v2h2v2h1z"
+          />
+        </svg>
       </a>
     </div>
-    <figure class="about-photo">
-      <img
-        src={url('media/about/sigs-information-building.jpg')}
-        width="799"
-        height="533"
-        alt="The Information Building at Tsinghua SIGS, with the Tsinghua name on its facade, blue sky, and green trees"
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>
-        <span>Tsinghua SIGS · Shenzhen</span>
-      </figcaption>
-    </figure>
   </div>
+  <figure class="campus-window">
+    <figcaption data-zh="清华大学深圳国际研究生院">
+      <svg
+        viewBox="0 0 16 16"
+        width="20"
+        height="20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5 1h6v1h2v2h1v5h-2v2h-2v2H9v2H7v-2H6v-2H4V9H2V4h1V2h2zm1 3v4h4V4z"
+        />
+      </svg>
+      Tsinghua SIGS · Shenzhen
+      <span aria-hidden="true"></span>
+    </figcaption>
+    <img
+      src={campus.src}
+      width="560"
+      height="400"
+      data-zh-alt="清华大学深圳国际研究生院信息大楼像素画"
+      alt="A pixel art view of the Information Building on the Tsinghua SIGS campus"
+      fetchpriority="high"
+    />
+    <svg
+      class="cursor"
+      viewBox="0 0 16 20"
+      width="48"
+      height="60"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M0 0h2v2h2v2h2v2h2v2h2v2h2v2h2v2H9v2h1v2h1v1H7v-2H6v-2H5v-2H4v1H3v1H2v1H0z"
+      />
+      <path
+        fill="white"
+        d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H7v2h1v2h1v2H8v-2H7v-2H6v-2H5v-1H4v1H3v1H2v1H1z"
+      />
+    </svg>
+    <svg
+      class="sparkles"
+      width="74"
+      height="68"
+      viewBox="0 0 37 34"
+      aria-hidden="true"
+    >
+      <path
+        fill="currentColor"
+        d="M12 0h3v6h2v3h3v2h6v4h-6v2h-3v3h-2v6h-3v-6h-2v-3H7v-2H1v-4h6V9h3V6h2z"
+      />
+      <path
+        fill="#fff26c"
+        d="M13 6h1v3h2v2h3v1h4v2h-4v1h-3v2h-2v3h-1v-3h-2v-2H8v-1H4v-2h4v-1h3V9h2z"
+      />
+      <path fill="#8240f9" d="M29 20h2v5h5v2h-5v5h-2v-5h-5v-2h5z" />
+    </svg>
+  </figure>
 </section>
+
+<style>
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+    align-items: center;
+    gap: min(4.8vw, 80px);
+    padding-block: clamp(46px, 4.4vw, 76px);
+    border-bottom: 2px solid var(--ink);
+    background:
+      linear-gradient(100deg, #f7f6ff 0%, #f1effff0 36%, #f0eeff20 75%),
+      var(--grid), linear-gradient(140deg, #ebeaff 40%, #d4e8ff 86%, #dbfcff);
+  }
+  .about-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    font: bold 14px/1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    font: 400 min(4.78vw, 80px)/0.91 var(--font-pixel);
+    margin: 18px 0 24px;
+    text-wrap: initial;
+  }
+  h1 span {
+    display: block;
+    color: var(--accent);
+    text-shadow: 3px 3px #cbc5ff;
+  }
+  .about-copy {
+    max-width: 69ch;
+    font-size: clamp(15px, 1.15vw, 18px);
+    color: #303352;
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+  .about-copy + .about-copy {
+    margin-top: 12px;
+  }
+  .about-copy strong,
+  .advisor {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .advisor {
+    text-underline-offset: 3px;
+  }
+  .about-copy a:not(.advisor) {
+    font-weight: 650;
+    color: var(--ink);
+    padding-inline: 2px;
+    text-decoration: none;
+    background: linear-gradient(
+      transparent 36%,
+      var(--mark) 36% 95%,
+      transparent 95%
+    );
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .about-copy a:not(.advisor):hover,
+  .advisor:hover {
+    text-decoration: underline;
+    color: var(--accent-hover);
+  }
+  .agents {
+    --mark: #ffc1e5;
+  }
+  .embodied {
+    --mark: #91f3ff;
+  }
+  .training {
+    --mark: #c5fa88;
+  }
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .campus-window {
+    position: relative;
+    border: 3px solid var(--ink);
+    background: white;
+    box-shadow: 7px 7px var(--ink);
+    margin: 0 9px 0 0;
+  }
+  figcaption {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: bold clamp(12px, 1vw, 15px)/1.25 var(--font-mono);
+    background: linear-gradient(90deg, #cdc2ff, #c0cfff 65%, #9ef2ff);
+    box-shadow: inset 0 3px #ffffffa6;
+    border-bottom: 2px solid var(--ink);
+  }
+  figcaption span {
+    flex: 1;
+    height: 10px;
+    background: repeating-linear-gradient(
+      var(--ink) 0 2px,
+      transparent 2px 4px
+    );
+    margin-left: 6px;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .cursor,
+  .sparkles {
+    position: absolute;
+    pointer-events: none;
+  }
+  .cursor {
+    right: 7%;
+    bottom: -7%;
+    filter: drop-shadow(4px 4px #22235445);
+  }
+  .sparkles {
+    top: -35px;
+    right: -34px;
+  }
+  @media (max-width: 1000px) {
+    .about-intro {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 3.5vw;
+    }
+    .about-actions {
+      gap: 12px;
+    }
+    .pixel-button {
+      font-size: 13px;
+      padding-inline: 12px;
+    }
+  }
+  @media (max-width: 850px) {
+    .about-intro {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 38px 50px;
+      gap: 40px;
+      background:
+        linear-gradient(#f7f6ff 0%, #f3f1ffed 48%, #e1f2ff42), var(--grid),
+        #d6e6ff;
+    }
+    h1 {
+      font-size: min(9.05vw, 70px);
+      margin: 14px 0 18px;
+    }
+    .campus-window {
+      width: min(96%, 540px);
+      justify-self: center;
+    }
+    .sparkles {
+      width: 48px;
+      height: auto;
+      top: -24px;
+      right: -22px;
+    }
+    .cursor {
+      width: 34px;
+      height: auto;
+    }
+    .about-copy {
+      max-width: none;
+    }
+    .about-label {
+      font-size: 12px;
+    }
+    .about-actions {
+      margin-top: 22px;
+    }
+  }
+  @media (max-width: 440px) {
+    .pixel-button {
+      font-size: 12px;
+      padding-inline: 8px;
+      gap: 6px;
+    }
+    .about-actions {
+      gap: 10px;
+    }
+  }
+  @media (max-width: 360px) {
+    h1 {
+      font-size: 8.85vw;
+    }
+    .pixel-button svg {
+      display: none;
+    }
+    .pixel-button {
+      font-size: 12px;
+    }
+    figcaption {
+      font-size: 11px;
+    }
+  }
+  :global(html:lang(zh)) h1 {
+    font: 900 clamp(38px, 4.1vw, 68px)/1.19 var(--font-body);
+    letter-spacing: 0.015em;
+  }
+  .about-copy.chinese {
+    line-height: 1.85;
+  }
+  @media (max-width: 540px) {
+    :global(html:lang(zh)) h1 {
+      font-size: 9vw;
+    }
+  }
+</style>
