@@ -12,6 +12,7 @@ export interface Publication {
   authors: string;
   year: number;
   venue: string;
+  accepted?: boolean;
   topic: Topic;
   summary: string;
   links: { label: string; href: string }[];
@@ -24,6 +25,7 @@ export const publications: Publication[] = [
     name: "IGen",
     year: 2026,
     venue: "CVPR 2026",
+    accepted: true,
     topic: "embodied",
     title:
       "IGen: Scalable Data Generation for Robot Learning from Open-World Images",
@@ -42,6 +44,7 @@ export const publications: Publication[] = [
     name: "GeoMind",
     year: 2026,
     venue: "NeurIPS 2026",
+    accepted: true,
     topic: "embodied",
     title:
       "GeoMind: A Benchmark for Spatial Understanding in Robotic Manipulation",
@@ -54,8 +57,9 @@ export const publications: Publication[] = [
   {
     id: "seekvln",
     name: "SeekVLN",
-    year: 2026,
-    venue: "Preprint",
+    year: 2027,
+    venue: "ICLR 2027",
+    accepted: true,
     topic: "embodied",
     title:
       "Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation",
@@ -94,6 +98,7 @@ export const publications: Publication[] = [
     name: "DeCo-SGD",
     year: 2026,
     venue: "IEEE JSAC",
+    accepted: true,
     topic: "training",
     title:
       "Taming Latency and Bandwidth: A Theoretical Framework and Adaptive Algorithm for Communication-Constrained Training",
@@ -160,6 +165,7 @@ export const publications: Publication[] = [
     name: "CATP-LLM",
     year: 2025,
     venue: "ICCV 2025",
+    accepted: true,
     topic: "agents",
     title:
       "CATP-LLM: Empowering Large Language Models for Cost-Aware Tool Planning",
@@ -180,6 +186,7 @@ export const publications: Publication[] = [
     name: "Beyond a Single AI Cluster",
     year: 2025,
     venue: "EMNLP 2025",
+    accepted: true,
     topic: "training",
     title: "Beyond a Single AI Cluster: A Survey of Decentralized LLM Training",
     authors:
@@ -193,6 +200,7 @@ export const publications: Publication[] = [
     name: "NetLLM",
     year: 2024,
     venue: "SIGCOMM 2024",
+    accepted: true,
     topic: "decision",
     title: "NetLLM: Adapting Large Language Models for Networking",
     authors:

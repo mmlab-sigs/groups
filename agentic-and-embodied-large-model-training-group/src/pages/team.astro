@@ -1,27 +1,48 @@
 ---
+import * as zh from '../data/zh';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { team, site, contacts } from '../data/site';
 import MemberName from '../components/MemberName.astro';
 import { url } from '../lib/urls';
 
 const [advisorGroup, ...studentGroups] = team;
+const students = studentGroups.flatMap((group) => group.people);
+const directory = [
+  ...studentGroups.map((group) => ({
+    ...group,
+    labelZh: group.id === 'phd' ? '博士研究生' : '硕士研究生',
+    people: group.people.filter((person) => !person.graduated),
+  })),
+  {
+    id: 'alumni',
+    label: 'Alumni',
+    labelZh: '校友',
+    people: students.filter((person) => person.graduated),
+  },
+].filter((group) => group.people.length);
 ---
 
 <SiteLayout title="Team" current="team/">
   <div class="team-directory page-gutter">
     <div class="team-intro">
       <header class="page-intro">
-        <h1 class="display">Team</h1>
-        <p class="intro-copy">{site.name} Research Group</p>
+        <h1 class="display" data-zh="团队成员">
+          Team
+        </h1>
+        <p class="intro-copy" data-zh="智能体与具身大模型训练小组">
+          {site.name} Research Group
+        </p>
       </header>
       <section
         class="team-lead"
         id={advisorGroup.id}
         aria-labelledby="advisor-title"
       >
-        <h2 id="advisor-title">{advisorGroup.label}</h2>
+        <h2 id="advisor-title" data-zh="指导教师">
+          {advisorGroup.label}
+        </h2>
         <MemberName person={advisorGroup.people[0]} />
-        <p>{site.affiliation}</p>
+        <p data-zh={zh.affiliation}>{site.affiliation}</p>
         <img
           class="team-advisor-photo"
           src={url('media/team/zhi-wang.webp')}
@@ -32,13 +53,15 @@ const [advisorGroup, ...studentGroups] = team;
       </section>
     </div>
     <div id="members">
-      {studentGroups.map((group) => (
+      {directory.map((group) => (
         <section
           class="team-group"
           id={group.id}
           aria-labelledby={`${group.id}-title`}
         >
-          <h2 id={`${group.id}-title`}>{group.label}</h2>
+          <h2 data-zh={group.labelZh} id={`${group.id}-title`}>
+            {group.label}
+          </h2>
           <ul class="team-names" role="list">
             {group.people.map((person) => (
               <li>
@@ -52,28 +75,34 @@ const [advisorGroup, ...studentGroups] = team;
   </div>
   <section class="team-join" id="join" aria-labelledby="join-title">
     <div class="page-gutter">
-      <h2 id="join-title" class="section-title">
+      <h2 id="join-title" data-zh="加入我们" class="section-title">
         Join us
       </h2>
-      <p class="join-intro">
+      <p
+        class="join-intro"
+        data-zh="如果你对智能体、具身智能或大规模训练系统感兴趣，欢迎申请加入我们，开展科研实习或攻读硕士、博士学位。"
+      >
         Interested in agents, embodied intelligence, or the systems that make
         large-scale learning possible? We welcome prospective interns, master’s
         students, and PhD students.
       </p>
       <div class="join-columns">
         <section id="apply" aria-labelledby="apply-title">
-          <h3 id="apply-title">Apply to the group</h3>
-          <p>
+          <h3 id="apply-title" data-zh="申请加入">
+            Apply to the group
+          </h3>
+          <p data-zh="如需申请科研实习、通过统考或推免攻读硕士学位，或申请博士学位，请查看实验室招生页面。">
             If you are interested in a research internship, a master’s program
             through the entrance examination or recommendation, or a PhD, visit
             our laboratory’s admissions page.
           </p>
-          <p>
+          <p data-zh="请填写申请表，并将本研究小组列为第一志愿。">
             Complete the application form and select our research group as your
             first preference.
           </p>
           <a
             class="admissions-button"
+            data-zh="招生信息与申请"
             href={site.admissions}
             target="_blank"
             rel="noopener noreferrer"
@@ -82,15 +111,26 @@ const [advisorGroup, ...studentGroups] = team;
           </a>
         </section>
         <section id="contact" aria-labelledby="contact-title">
-          <h3 id="contact-title">Get in touch</h3>
-          <p>
+          <h3 id="contact-title" data-zh="联系我们">
+            Get in touch
+          </h3>
+          <p data-zh="如有招生、研究方向或小组相关问题，请联系以下同学。">
             For questions about admissions, research directions, or our group,
             contact:
           </p>
           <ul class="contact-list">
             {contacts.map((contact) => (
               <li>
-                <span class="contact-area">{contact.area}</span>
+                <span
+                  class="contact-area"
+                  data-zh={
+                    contact.area === 'Distributed large-model training'
+                      ? '分布式大模型训练'
+                      : '智能体与具身智能'
+                  }
+                >
+                  {contact.area}
+                </span>
                 <span class="contact-name">{contact.name}</span>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </li>
@@ -101,3 +141,13 @@ const [advisorGroup, ...studentGroups] = team;
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  #alumni h2 {
+    background: linear-gradient(
+      transparent 55%,
+      #d2ff94 55% 90%,
+      transparent 90%
+    );
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { nav } from '../data/zh';
 interface Props {
   eyebrow?: string;
   title: string;
@@ -9,7 +10,20 @@ const { eyebrow, title, description } = Astro.props;
 
 <header class="page-intro page-gutter">
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-  <h1 class="display">{title}</h1>
-  {description && <p class="intro-copy">{description}</p>}
+  <h1 class="display" data-zh={nav[title]}>
+    {title}
+  </h1>
+  {description && (
+    <p
+      class="intro-copy"
+      data-zh={
+        title === 'Publications'
+          ? '我们在智能体、具身智能、大模型决策与分布式训练方面的研究成果。'
+          : '你访问的页面不存在。'
+      }
+    >
+      {description}
+    </p>
+  )}
   <slot />
 </header>

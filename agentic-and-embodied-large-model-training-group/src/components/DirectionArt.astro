@@ -1,7 +1,8 @@
 ---
+import * as zh from '../data/zh';
 import { url } from '../lib/urls';
 interface Props {
-  direction: string;
+  direction: keyof typeof zh.directions;
 }
 const { direction } = Astro.props;
 
@@ -47,9 +48,12 @@ const item = media[direction];
       width={item.width}
       height={item.height}
       alt={item.alt}
+      data-zh-alt={zh.directions[direction].caption}
       loading="lazy"
       decoding="async"
     />
-    <figcaption>{item.caption}</figcaption>
+    <figcaption data-zh={zh.directions[direction].caption}>
+      {item.caption}
+    </figcaption>
   </figure>
 )}

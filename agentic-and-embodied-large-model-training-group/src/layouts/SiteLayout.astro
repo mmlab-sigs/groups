@@ -1,8 +1,12 @@
 ---
+import * as zh from '../data/zh';
 import { navigation, site } from '../data/site';
 import { url } from '../lib/urls';
+import logo from '../assets/mmlab-sigs-logo.webp';
 import '../styles/global.css';
+import '@fontsource/jersey-10/latin-400.css';
 import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/geist/wght.css';
 
 interface Props {
   title?: string;
@@ -26,30 +30,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    <title>{pageTitle}</title>
+    <title
+      data-zh={`${title ? zh.nav[title] : zh.group} — ${site.shortName}`}
+    >{pageTitle}</title>
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta
-      property="og:image"
-      content={new URL(url('media/selected-work/seek-robot.webp'), Astro.site)}
-    />
+    <meta property="og:image" content={new URL(logo.src, Astro.site)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">
+    <a data-zh="跳至正文" class="skip-link" href="#main">
       Skip to content
     </a>
     <div class="site-shell">
       <header class="site-header page-gutter">
-        <a class="brand" href={url()} aria-label="MMLab at SIGS home">
-          MMLab <span>@ SIGS</span>
-          <small>Tsinghua University</small>
+        <a
+          class="brand"
+          href="https://mmlab-sigs.github.io/groups/"
+          aria-label={`${site.shortName} research groups`}
+          data-zh-label={`${site.shortName} 研究小组`}
+        >
+          <img src={logo.src} width="121" height="27" alt={site.shortName} />
         </a>
         <button
           class="menu-toggle"
+          data-zh="菜单"
           type="button"
           aria-expanded="false"
           aria-controls="main-nav"
@@ -57,10 +65,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         >
           Menu <span aria-hidden="true">+</span>
         </button>
-        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <nav
+          class="main-nav"
+          id="main-nav"
+          aria-label="Main navigation"
+          data-zh-label="主导航"
+        >
           {navigation.map((item) => (
             <a
               href={url(item.path)}
+              data-zh={zh.nav[item.label]}
               data-nav-path={item.path}
               aria-current={current === item.path ? 'page' : undefined}
             >
@@ -68,36 +82,109 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             </a>
           ))}
         </nav>
+        <button
+          type="button"
+          class="language"
+          hidden
+          lang="zh-CN"
+          aria-label="切换到中文"
+        >
+          中文
+        </button>
       </header>
       <main id="main">
         <slot />
       </main>
       <footer class="site-footer page-gutter">
         <a class="brand footer-brand" href={url()}>
-          MMLab <span>@ SIGS</span>
-          <small>Tsinghua University</small>
+          {site.shortName}
+          <small data-zh="清华大学">Tsinghua University</small>
         </a>
-        <nav class="footer-nav" aria-label="Site map">
+        <nav class="footer-nav" aria-label="Site map" data-zh-label="网站导航">
           <ul>
             {navigation.map((item) => (
               <li>
-                <a href={url(item.path)}>{item.label}</a>
+                <a href={url(item.path)} data-zh={zh.nav[item.label]}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
         </nav>
         <div class="footer-bottom">
           <p>
-            © {new Date().getFullYear()} MMLab @ SIGS
+            © {new Date().getFullYear()} {site.shortName}
             <br />
-            {site.affiliation}, Shenzhen
+            <span data-zh={zh.affiliation}>{site.affiliation}, Shenzhen</span>
           </p>
-          <a class="back-to-top" href="#main">
+          <a class="back-to-top" data-zh="返回顶部" href="#main">
             Back to top <span aria-hidden="true">↑</span>
           </a>
         </div>
       </footer>
     </div>
+    <script is:inline>
+      (() => {
+        const button = document.querySelector('.language');
+        const key = 'mmlab_portal_lang';
+        // Translate direct text only, preserving icons, links and event listeners.
+        const updates = [];
+        for (const el of document.querySelectorAll('[data-zh]')) {
+          const node = [...el.childNodes].find(
+            (n) => n.nodeType === Node.TEXT_NODE && n.data.trim(),
+          );
+          if (!node) continue;
+          const en = node.data;
+          updates.push((zh) => (node.data = zh ? el.dataset.zh : en));
+        }
+        for (const [suffix, attr] of [
+          ['label', 'aria-label'],
+          ['alt', 'alt'],
+        ]) {
+          for (const el of document.querySelectorAll(
+            '[data-zh-' + suffix + ']',
+          )) {
+            const en = el.getAttribute(attr);
+            updates.push((zh) =>
+              el.setAttribute(
+                attr,
+                zh ? el.getAttribute('data-zh-' + suffix) : en,
+              ),
+            );
+          }
+        }
+        function render(zh) {
+          document.documentElement.lang = zh ? 'zh-CN' : 'en';
+          for (const update of updates) update(zh);
+          button.textContent = zh ? 'EN' : '中文';
+          button.lang = zh ? 'en' : 'zh-CN';
+          button.setAttribute(
+            'aria-label',
+            zh ? 'Switch to English' : '切换到中文',
+          );
+          document.dispatchEvent(new Event('site-language'));
+        }
+        function restoreLanguage() {
+          try {
+            render(localStorage.getItem(key) === 'zh');
+          } catch {
+            render(false);
+          }
+        }
+        restoreLanguage();
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          const zh = document.documentElement.lang === 'en';
+          render(zh);
+          try {
+            localStorage.setItem(key, zh ? 'zh' : 'en');
+          } catch {}
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) restoreLanguage();
+        });
+      })();
+    </script>
     <script>
       const header = document.querySelector<HTMLElement>('.site-header');
       const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
