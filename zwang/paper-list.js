@@ -5,6 +5,80 @@
 var conferencePapers = new Array (	
 	
 	{
+		id : "iclr27-realtimewam",
+		name : "RealtimeWAM: How Fast Can I Run My World Action Model?",
+		authors : new Array(authorList.Huanan, authorList.Ye, authorList.Kangye, authorList.XiaoyuChen, authorList.Hanyun, authorList.YutianShen, authorList.Yuan, authorList.Chenglei, authorList.Jingyan, authorList.BoLi, authorList.Zhi),
+		conference : "International Conference on Learning Representations (ICLR), San Francisco, CA, USA, April 26–30, 2027 (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "World Action Models",
+		paperPDF : "https://arxiv.org/pdf/2610.10079",
+		paperAbstract : "<p>World Action Models (WAMs) combine visual dynamics modeling with action generation, but their high inference latency limits responsive robot control. Recent efforts accelerate inference by removing explicit future-video generation at test time, as in FastWAM, an approach that requires a specially tailored architectural design. More general caching strategies exploit feature redundancy, but redundancy alone does not capture the changing computational demands of closed-loop control. To address these challenges, we present RealtimeWAM, a general, training-free framework that coordinates parallel execution with adaptive computation for low-latency inference across diverse WAM architectures. We exploit layerwise dependencies to overlap observation processing with prediction. However, concurrent branches still compete for GPU resources, limiting the benefit of parallel execution. We therefore adapt computation throughout the pipeline through selective reuse, caching observation features in visually stable regions and reusing Transformer residuals while reserving additional refinement for small predicted adjustments. We evaluate RealtimeWAM on FastWAM and OpenWAM across RoboTwin, LIBERO, and LIBERO-Plus. On an RTX 4090, measured mean inference latencies are 24.09 and 63.09 ms, corresponding to average speedups of 8.90× and 10.67×. Average success rates are 82.75% and 87.41%, respectively, within 0.02 and 0.53 percentage points of native inference. Across five real-world tasks, RealtimeWAM improves average success rates over native inference by 17.2 and 37.2 percentage points on FastWAM and OpenWAM, respectively.</p>"
+	},
+
+	{
+		id : "iclr27-s3vla",
+		name : "S<sup>3</sup>-VLA: Visual Self-Grounding for Vision-Language-Action Policies",
+		authors : new Array(authorList.Kangye, authorList.LeiBai, authorList.ZhiboWang, authorList.Hanyun, authorList.BoxueYang, authorList.Ye, authorList.Chenglei, authorList.Yuan, authorList.Zhi),
+		conference : "International Conference on Learning Representations (ICLR), San Francisco, CA, USA, April 26–30, 2027 (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Vision-Language-Action Models",
+		paperPDF : "https://openreview.net/pdf?id=KvnInP7Vy6",
+		paperAbstract : "<p>Vision-language-action (VLA) policies have shown strong promise as generalist controllers for robot manipulation, yet their action predictions can remain fragile under changes in camera extrinsics. We identify a systematic failure pattern in which camera perturbations induce directional drift in predicted robot trajectories, revealing that current VLAs may exploit image-space shortcuts, such as pixel-coordinate correlations, rather than grounding actions in robot–object geometry. To bridge this gap, we introduce S<sup>3</sup>-VLA, a Self-Supervised alignment approach to incentivize visual Self-grounding capability in VLA policies. Our central insight is that robot motion provides intrinsic spatial supervision for localizing the robot itself. To implicitly guide the policy to attend to the robot, we formulate an auxiliary grounding objective to recover motion-derived localization targets from its visual representations. Across simulation benchmarks and real-world manipulation tasks, S<sup>3</sup>-VLA consistently improves average task success on two leading VLA backbones, π<sub>0.5</sub> and GR00T-N1.6. Under camera-extrinsic perturbations, S<sup>3</sup>-VLA increases the average success rate on real-world tasks from 16.4% to 29.4%. These findings highlight the importance of visual self-grounding for robust vision-language-action policies.</p>"
+	},
+
+	{
+		id : "iclr27-groundpo",
+		name : "GroundPO: Policy Optimization via Internalization and Distillation for Visual Grounding",
+		authors : new Array(authorList.Xiao, authorList.YuanchenWu, authorList.KeYan, authorList.ZhileGuan, authorList.ShouhongDing, authorList.Jingyan, authorList.Zhi),
+		conference : "International Conference on Learning Representations (ICLR), San Francisco, CA, USA, April 26–30, 2027 (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Visual Grounding",
+		paperPDF : "https://openreview.net/pdf?id=CjcfTtwzfF",
+		paperAbstract : "<p>Visual grounding becomes substantially more challenging when a query identifies its target through implicit comparison, spatial relations, and other forms of reasoning. Recent advances in on-policy distillation (OPD) provide a promising paradigm for such reasoning-intensive grounding. However, we find that distilling from a teacher with privileged information can cause training collapse, manifested as Privilege-Induced Behavioral Shift (PrivShift): privilege-specific artifacts and excessively long reasoning trajectories are inherited by the student. To address this issue, we propose GroundPO, a two-stage framework following the principle of internalizing the knowledge before teaching the policy. We first perform Policy Internalization to absorb privileged information into the teacher policy, encouraging reasoning that is free from privilege leakage and maintains an appropriate response length. Policy Distillation then uses the resulting internalized policy as the teacher to transfer its grounding capability through OPD to a student without privileged input. We further introduce DeepGround, comprising a high-quality training set and a challenging benchmark spanning five tracks of reasoning-intensive grounding. Experiments show that GroundPO substantially mitigates PrivShift, while GroundPO-27B achieves state-of-the-art performance on reasoning-intensive visual grounding tasks, surpassing Gemini-3.1-Pro. Further analysis shows that GroundPO improves fine-grained perception and relative-position reasoning, with benefits extending to V* Bench and GUI grounding tasks.</p>"
+	},
+
+	{
+		id : "iclr27-seekvln",
+		name : "Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation",
+		authors : new Array(authorList.Zhimin, authorList.MeiyuanZhu, authorList.Duo, authorList.Linjia, authorList.YajunWang, authorList.YuanNi, authorList.XiaohangWang, authorList.TianluPan, authorList.Jingyan, authorList.Yaowei, authorList.Zhi),
+		conference : "International Conference on Learning Representations (ICLR), San Francisco, CA, USA, April 26–30, 2027 (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Vision-Language Navigation",
+		paperPDF : "https://arxiv.org/pdf/2609.37353",
+		projectLink : "https://zhiminwangss.github.io/seekvln-project/",
+		paperAbstract : "<p>Vision-Language Navigation (VLN) requires agents to continuously ground task progress from long-horizon instructions and partial egocentric observations. Existing VLM-based navigation agents typically reason only over available observations and may remain confident even when task-relevant evidence is missing. For example, an agent may confidently proceed forward and get lost even though the landmark indicating the next turn lies outside its current field of view. We term this failure mode Progress Myopia: the agent fails to recognize unreliable progress grounding and continues acting on insufficient evidence. To address it, we propose SeekVLN, an evidence-seeking framework that couples semantic progress reasoning with active acquisition of task-relevant observations. SeekVLN is trained in two stages: First, Future-guided Reverse Generation (FRG) uses future expert actions to augment offline expert trajectories with supplementary views and evidence annotations. Supervised fine-tuning on these trajectories establishes a prior for evidence seeking and progress reasoning without additional expert interaction. However, imitation alone does not reveal whether seeking improves subsequent navigation. We therefore introduce Counterfactual Contrastive Policy Optimization (C2PO) for reinforcement fine-tuning. By comparing each evidence-seeking branch with a counterfactual direct-navigation branch from the same state, C2PO uses a contrastive reward to assign credit to seeking decisions based on subsequent navigation benefit. Experiments on simulated benchmarks show that SeekVLN achieves state-of-the-art performance, improving success rate by 12.7% and 7.5% over the base model on R2R-CE and RxR-CE, respectively. Both simulated and real-world evaluations exhibit human-like evidence-seeking behaviors for more reliable progress grounding.</p>"
+	},
+
+	{
+		id : "iclr27-gamewise",
+		name : "GameWISE: Learning World-Indexed Situated Experience for Adaptive Decision-Making in 3D Games",
+		authors : new Array(authorList.JunchenGe, authorList.XiaoyongXie, authorList.YuzheGou, authorList.SiangChen, authorList.RuiqiLiu, authorList.WenwenLiao, authorList.PengLing, authorList.Zhimin, authorList.Yuzhi, authorList.XinWang, authorList.Jingyan, authorList.YajingChen, authorList.Zhi),
+		conference : "International Conference on Learning Representations (ICLR), San Francisco, CA, USA, April 26–30, 2027 (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Visual Game Agents",
+		paperPDF : "https://openreview.net/pdf?id=B4kFuN1Azr",
+		paperAbstract : "<p>Visual agents in unfamiliar 3D environments accumulate long interaction streams that are brittle to retrieve or replay as monolithic trajectories. We introduce GameWISE, a world-indexed situated experience reuse framework in which visually re-identifiable places partition long-horizon interaction into locally retrievable and verifiable segments. To determine where skill experience remains behaviorally reusable, Skill-Conditioned Cross-Place Outcome Compatibility Sharing (SCOCS) compares skill-conditioned empirical outcome distributions using optimal transport and recursively evaluates finite-depth successor compatibility under matched observable conditions. Screened successful segments adapt a visual–action controller to take over high-frequency low-level actions, while the VLM uses retrieved spatial and outcome evidence to issue persistent goals and replan on events. Under a common protocol in ViZDoom, GameWISE achieves the strongest system-level results. On held-out Xonotic and Sauerbraten, GameWISE acquires and reuses situated experience online, achieving the best task performance without target-engine policy training.</p>"
+	},
+
+	{
+		id : "iclr27-chunktrust",
+		name : "ChunkTrust: Adapting Execution Horizons for Robot Policies with Action-Expert Evidence",
+		authors : new Array(authorList.Fanding, authorList.Jingyan, authorList.ShifengBao, authorList.MingkangPu, authorList.ShiweiLi, authorList.JingXu, authorList.ShijiaXu, authorList.GuanboHuang, authorList.ChenghaoGu, authorList.Yuzhi, authorList.ChenxinLi, authorList.Faisal, authorList.Huan, authorList.YanWang, authorList.ChengChi, authorList.Zhi),
+		conference : "International Conference on Learning Representations (ICLR), San Francisco, CA, USA, April 26–30, 2027 (<font color=\"red\">CCF-A</font>)",
+		year : 2027,
+		rep : 1,
+		topic : "Robot Learning",
+		paperPDF : "https://arxiv.org/pdf/2609.39754",
+		projectLink : "https://hf618.github.io/ChunkTrust.github.io/",
+		paperAbstract : "<p>Robot foundation policies predict action chunks, but how many actions to execute before replanning depends on the current task phase. We introduce ChunkTrust, which treats the execution horizon as a latent variable inferred from action-expert evidence rather than a fixed hyperparameter. Its training-free Action-aware Horizon Selector (AHS) combines intra-chunk spectral stability of generation traces with inter-chunk continuity between executed history and predicted actions. An online Beta posterior with kernel forgetting tracks horizon preferences across replans. A lightweight Query-based Horizon Adapter (QHA) optionally learns a context-conditioned dense prior from complementary evidence, fused with current evidence and episode-local Beta memory while the base policy remains frozen. Across RoboTwin2.0 and RoboCasa GR1 Tabletop, AHS improves overall task-averaged success for each evaluated base-policy configuration, including gains of +6.80 percentage points on π<sub>0.5</sub> over all 50 RoboTwin2.0 tasks and +9.67 percentage points on Qwen3GR00T in RoboCasa. AHS+QHA raises the gain over Base to +9.44 percentage points on the eight-task π<sub>0.5</sub> evaluation. On four real-world household tasks, AHS improves the equal-task mean normalized process score from 50.4% to 57.5%. Ablations examine the contributions of both evidence terms, temporal memory, and the learned prior.</p>"
+	},
+
+	{
 		id : "aaai27-wm4vla",
 		name : "Real-Time VLAs with World Model Foresight",
 		authors : new Array(authorList.Kangye, authorList.LeiBai, authorList.Huanan, authorList.Ye, authorList.Hanyun, authorList.Liuyang, authorList.Chenglei, authorList.Hongbo, authorList.Yuan, authorList.Zhi),
@@ -2857,19 +2931,6 @@ var preprints = new Array (
 		paperPDF : "https://arxiv.org/pdf/2611.26444",
 		projectLink : "https://mind2act-world.com/",
 		paperAbstract : "<p>Embodied intelligence aims to let robots perform complex physical tasks with human-like adaptability and reliability, which requires three complementary capabilities: history-based cognitive reasoning, precise and timely physical execution, and the composition of reasoning and execution through environmental feedback. Yet existing benchmarks either evaluate reasoning and execution within the same tasks or assess them separately without their composition, so they reveal little about whether a failure comes from reasoning, execution, or their composition. We introduce Mind2Act World, a diagnostic benchmark of 30 simulated manipulation tasks from five real-world application domains. Each task has three difficulty levels and two scene settings (Clean and Random), yielding 180 configurations. The tasks form three views: Mind tests decisions based on past observations, Act tests precise and timely execution, and Mind2Act combines both in closed-loop tasks where action outcomes guide later decisions. Comparing the three views shows whether a system lacks a capability or fails to compose capabilities it already has. A diagnosis harness further attributes the failed episodes of three representative systems to Mind, Act, or their composition and summarizes each system in a profile card. Our evaluation of multimodal agents, vision-language-action models (VLAs), and world-action models (WAMs) shows that competence in a single view does not carry over to Mind2Act tasks. Even the strongest agent succeeds in 52.7% of Mind and 39.0% of Act episodes but in only 12.0% of Mind2Act episodes. The strongest agent retains task state but struggles with sustained contact, whereas end-to-end policies execute practiced motions but retain little task state. These findings point to composing reasoning and execution through environmental feedback as the main open problem.</p>"
-	},
-
-	{
-		id : "arxiv26-seekvln",
-		name : "Seek Before You Move: Evidence Seeking for Progress Grounding in Vision-Language Navigation",
-		authors : new Array(authorList.Zhimin, authorList.MeiyuanZhu, authorList.Duo, authorList.Linjia, authorList.YajunWang, authorList.YuanNi, authorList.XiaohangWang, authorList.TianluPan, authorList.Jingyan, authorList.Yaowei, authorList.Zhi),
-		journal : "arXiv preprint arXiv:2609.37353, September 2026",
-		year : 2026,
-		rep : 0,
-		topic : "Vision-Language Navigation",
-		paperPDF : "https://arxiv.org/pdf/2609.37353",
-		projectLink : "https://zhiminwangss.github.io/seekvln-project/",
-		paperAbstract : "<p>Vision-Language Navigation (VLN) requires agents to continuously ground task progress from long-horizon instructions and partial egocentric observations. Existing VLM-based navigation agents typically reason only over available observations and may remain confident even when task-relevant evidence is missing. For example, an agent may confidently proceed forward and get lost even though the landmark indicating the next turn lies outside its current field of view. We term this failure mode Progress Myopia: the agent fails to recognize unreliable progress grounding and continues acting on insufficient evidence. To address it, we propose SeekVLN, an evidence-seeking framework that couples semantic progress reasoning with active acquisition of task-relevant observations. SeekVLN is trained in two stages: First, Future-guided Reverse Generation (FRG) uses future expert actions to augment offline expert trajectories with supplementary views and evidence annotations. Supervised fine-tuning on these trajectories establishes a prior for evidence seeking and progress reasoning without additional expert interaction. However, imitation alone does not reveal whether seeking improves subsequent navigation. We therefore introduce Counterfactual Contrastive Policy Optimization (C2PO) for reinforcement fine-tuning. By comparing each evidence-seeking branch with a counterfactual direct-navigation branch from the same state, C2PO uses a contrastive reward to assign credit to seeking decisions based on subsequent navigation benefit. Experiments on simulated benchmarks show that SeekVLN achieves state-of-the-art performance, improving success rate by 12.7% and 7.5% over the base model on R2R-CE and RxR-CE, respectively. Both simulated and real-world evaluations exhibit human-like evidence-seeking behaviors for more reliable progress grounding.</p>"
 	},
 
 	{

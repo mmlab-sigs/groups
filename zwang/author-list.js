@@ -2449,5 +2449,110 @@ var authorList = {
 	KeZhang : {
 		name : "Ke Zhang",
 		web : "#"
+	},
+
+	XiaoyuChen : {
+		name : "Xiaoyu Chen",
+		web : "#"
+	},
+
+	YutianShen : {
+		name : "Yutian Shen",
+		web : "#"
+	},
+
+	BoLi : {
+		name : "Bo Li",
+		web : "#"
+	},
+
+	ZhiboWang : {
+		name : "Zhibo Wang",
+		web : "#"
+	},
+
+	BoxueYang : {
+		name : "Boxue Yang",
+		web : "#"
+	},
+
+	YuanchenWu : {
+		name : "Yuanchen Wu",
+		web : "#"
+	},
+
+	KeYan : {
+		name : "Ke Yan",
+		web : "#"
+	},
+
+	ZhileGuan : {
+		name : "Zhile Guan",
+		web : "#"
+	},
+
+	ShouhongDing : {
+		name : "Shouhong Ding",
+		web : "#"
+	},
+
+	XiaoyongXie : {
+		name : "Xiaoyong Xie",
+		web : "#"
+	},
+
+	YuzheGou : {
+		name : "Yuzhe Gou",
+		web : "#"
+	},
+
+	SiangChen : {
+		name : "Siang Chen",
+		web : "#"
+	},
+
+	RuiqiLiu : {
+		name : "Ruiqi Liu",
+		web : "#"
+	},
+
+	WenwenLiao : {
+		name : "Wenwen Liao",
+		web : "#"
+	},
+
+	PengLing : {
+		name : "Peng Ling",
+		web : "#"
+	},
+
+	YajingChen : {
+		name : "Yajing Chen",
+		web : "#"
+	},
+
+	ShifengBao : {
+		name : "Shifeng Bao",
+		web : "#"
+	},
+
+	MingkangPu : {
+		name : "Mingkang Pu",
+		web : "#"
+	},
+
+	ShiweiLi : {
+		name : "Shiwei Li",
+		web : "#"
+	},
+
+	JingXu : {
+		name : "Jing Xu",
+		web : "#"
+	},
+
+	ShijiaXu : {
+		name : "Shijia Xu",
+		web : "#"
 	}
 };
